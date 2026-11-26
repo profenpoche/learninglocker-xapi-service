@@ -12,14 +12,17 @@ log "Starting the server on port $EXPRESS_PORT."
 SERVICE_AWAIT_UPDATES=true node dist/conformanceServer.js &
 
 log "Cloning the ADL conformance test suite."
-git clone -b master https://github.com/adlnet/lrs-conformance-test-suite ../conformance
+# Version épinglée (master au 4 septembre 2025), la même que scripts/conformance-in-docker.sh.
+ADL_COMMIT="${ADL_COMMIT:-5bc232d349c60faded8240da698f195106091638}"
+git clone https://github.com/adlnet/lrs-conformance-test-suite ../conformance
 cd ../conformance
+git checkout -q "$ADL_COMMIT"
 
 log "Installing dependencies for the ADL conformance test suite."
 npm install --no-audit --no-fund
 
 log "Running the ADL conformance test suite."
-node bin/console_runner.js -e "http://localhost:$EXPRESS_PORT/data/xAPI" -a -u "AAA" -p "BBB" -b
+node bin/console_runner.js -x 1.0.3 -e "http://localhost:$EXPRESS_PORT/data/xAPI" -a -u "AAA" -p "BBB"
 exitCode=$?
 
 log "Stopping the server."
