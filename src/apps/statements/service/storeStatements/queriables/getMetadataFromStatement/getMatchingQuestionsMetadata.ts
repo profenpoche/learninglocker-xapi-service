@@ -15,7 +15,7 @@ export const getMatchingQuestionsMetadata = (
     return {};
   }
 
-  const matchingQuestionsString = get(statement, ['result', 'response']);
+  const matchingQuestionsString = get(statement, ['result', 'response']) as string;
   const matchingQuestions = matchingQuestionsString
     .split('[,]')
     .map((mq: string) => mq.split('[.]'));

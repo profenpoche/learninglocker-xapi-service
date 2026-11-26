@@ -1,11 +1,22 @@
 {
-  "extends": "./node_modules/@ht2-labs/typescript-project/configs/tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
+    "module": "node20",
+    "moduleResolution": "nodenext",
+    "target": "es2023",
+    "lib": ["es2023"],
     "rootDir": "src",
     "outDir": "dist",
-    "lib": ["es2015", "es2016", "es2018", "dom"],
-    "typeRoots": ["./@types", "./node_modules/@types"]
+    "typeRoots": ["./@types", "./node_modules/@types"],
+    "types": ["node", "mocha", "sha1", "modules-sans-types"],
+    "removeComments": false,
+    "sourceMap": true,
+    "strict": true,
+    "preserveConstEnums": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedParameters": true,
+    "noUnusedLocals": false,
+    "esModuleInterop": true
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist/**/*"]

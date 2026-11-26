@@ -32,7 +32,7 @@ récent, MongoDB 8) avec **compatibilité à 100 % des données et de la configu
   - noms des collections et des variables d'environnement.
 - Un comportement est validé quand les cas `xapi.*` de la référence golden (`tools/golden` du dépôt
   Learning Locker) ne montrent aucun écart, et que la suite de conformité ADL passe.
-- **Ne jamais lancer `yarn test` ni `dist/conformanceServer.js` sur une base qui compte** : ils font
+- **Ne jamais lancer `npm test` ni `dist/conformanceServer.js` sur une base qui compte** : ils font
   un `dropDatabase()` sur `MONGO_URL`.
 - Commits : [Conventional Commits](https://www.conventionalcommits.org) (configuration commitlint de `package.json`).
 - Documentation en français. Langage simple, phrases courtes.

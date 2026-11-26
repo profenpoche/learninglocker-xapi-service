@@ -4,7 +4,6 @@ import { trim } from 'lodash';
 const trimmedChars = `\r\n `;
 
 export default async (stream: Readable): Promise<string> => {
-  // eslint-disable-next-line functional/no-let
   let data = '';
 
   await new Promise<void>((resolve, reject) => {

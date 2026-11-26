@@ -2,7 +2,7 @@
 
 > [Index](README.md) · Fork `profenpoche/learninglocker-xapi-service`, branche `master` (v7.1.2 + 2 commits CI, août 2023).
 
-Le comportement de `jscommons@6.0.0`, `@learninglocker/xapi-validation@4.0.0` et `rulr@4.0.2` a été lu dans leurs paquets npm publiés. Versions résolues (`yarn.lock`) : express 4.17.3, mongodb 4.14.0, cors 2.8.5, helmet 3.23.3, winston 2.4.5, newrelic 7.5.0, query-string 6.14.1, jsonwebtoken 8.5.1.
+Le comportement de `jscommons@6.0.0`, `@learninglocker/xapi-validation@4.0.0` et `rulr@4.0.2` a été lu dans leurs paquets npm publiés. Versions résolues (`yarn.lock` d'origine, reprises à l'identique dans `package-lock.json` en v2026) : express 4.17.3, mongodb 4.14.0, cors 2.8.5, helmet 3.23.3, winston 2.4.5, newrelic 7.5.0, query-string 6.14.1, jsonwebtoken 8.5.1.
 
 ## 0. À retenir
 
@@ -100,17 +100,17 @@ Express génère aussi un **ETag faible automatique** sur `res.json` et peut ré
 | Taille des corps | Pas de limite. Les corps sont lus entièrement en mémoire (`streamToString`, ou `getStreamData` en `'binary'`). | `statements/utils/getStreamData.ts:6-24`, `statements/expressPresenter/putStatement.ts:51`, `postStatements/index.ts:27` |
 | `EXPRESS_BODY_PARSER_LIMIT` | Lu (`5mb` par défaut), transmis, jamais appliqué. | `src/config.ts:38`, `src/apps/app.ts:14,33,52,73` |
 | Requêtes Mongo | `maxTimeMS(DEFAULT_TIMEOUT_MS)` (55 000 par défaut), seulement sur `GET /statements`. Le code d'erreur 50 devient `Timeout`, renvoyé en **400**. | `src/config.ts:13,33`, `statements/repo/modelsRepo/getStatements/mongo/index.ts:57,66-67`, `statements/expressPresenter/utils/handleError.ts:191-195` |
-| Délais HTTP Node | Aucun réglage. Node 16 : `requestTimeout=0`. Node ≥ 18 : 300 s par défaut, ce qui peut couper les gros uploads multipart. | — |
+| Délais HTTP Node | Aucun réglage. Node 16 : `requestTimeout=0`. Node ≥ 18 : 300 s par défaut, ce qui peut couper les gros uploads multipart. La branche `v2026` tourne sous Node 24, donc avec 300 s. **Valeur conservée volontairement** : elle protège contre les connexions lentes, et le corps des requêtes est limité à 5 Mo par défaut (`EXPRESS_BODY_PARSER_LIMIT`). | — |
 
 ### 1.5 Port, signaux, cluster, santé
 
 | Sujet | Constat |
 |---|---|
-| Port | `EXPRESS_PORT`, sinon `PORT`, sinon 8081 (`src/config.ts:12,17-20`). Le `Dockerfile` (`FROM node:16`) fait `EXPOSE 80` : il faut donc définir `EXPRESS_PORT=80` dans le conteneur. |
+| Port | `EXPRESS_PORT`, sinon `PORT`, sinon 8081 (`src/config.ts:12,17-20`). Le `Dockerfile` (`FROM node:16`) fait `EXPOSE 80` : il faut donc définir `EXPRESS_PORT=80` dans le conteneur. Branche `v2026` : `node:24-bookworm-slim`, `EXPOSE 8081`, utilisateur `node`. |
 | Signaux | `handleListen` (jscommons) : si `process.send` existe, il logue « Process ready » et envoie `'ready'` (pour le `wait_ready` de pm2). Sur `SIGINT`, `SIGTERM`, `exit` et `uncaughtException`, il appelle **`process.exit()` immédiatement**, sans drainer les connexions ni fermer Mongo et Redis. Avec `SERVICE_AWAIT_UPDATES=false` (le défaut), les mises à jour lancées après la réponse peuvent être perdues : voiding, `fullActivities`, références, écriture des pièces jointes, `lrs.statementCount`, émission Redis. Voir `statements/service/storeStatements/index.ts:74-97`. |
 | Cluster | Pas de module `cluster`. `pm2/xapi.json` et `pm2/xapi.json.dist` lancent 2 instances en mode cluster, avec `wait_ready`, `listen_timeout: 30000`, `max_memory_restart: 500M` et une surveillance de `.env`. |
 | Santé | **Aucune route `/status`.** `customRoute: 'xAPI/statements/status'` (`statements/app.ts:82-83`) et ses équivalents dans `activities/app.ts:51`, `agents/app.ts:51` et `states/app.ts:51` ne sont pas câblés. En pratique, `GET /data/xAPI/about` (sans authentification ni base) sert de test de vivacité, mais il ne vérifie pas Mongo. |
-| Démarrage de dev | `nodemon.json` : `ts-node -r tsconfig-paths/register -r dotenv/config src/server.ts`. |
+| Démarrage de dev | `nodemon.json` : `ts-node -r tsconfig-paths/register -r dotenv/config src/server.ts`. Branche `v2026` : nodemon et ts-node sont retirés ; `npm run dev` (`tsc -w`) puis `npm start`. |
 
 ### 1.6 Variables d'environnement qui touchent le HTTP
 
@@ -465,8 +465,8 @@ Un seul TODO dans le code : `validateStatementBypassQueues.ts:8`. Il n'existe pa
 | Élément | Constat |
 |---|---|
 | Volume | 325 fichiers `*.test.ts`, compilés vers `dist/` |
-| Lancement | `yarn build` puis `yarn test-local`. Script : `SERVICE_AWAIT_UPDATES=true AUTH_REPO=test mocha $(find dist -name '*.test.js') --timeout 20000 --exit --bail`, avec `STORAGE_REPO=local` et nyc (`package.json` scripts). Variantes `test-s3`, `test-azure` et `test-google`. |
-| Prérequis | Mongo et Redis réels. La CI (`.github/workflows/integration.yml`) utilise Node 16, mongo:3.7.9 et redis:3.2.12, avec `WINSTON_CONSOLE_LEVEL=none` et `EXPRESS_PORT=1337`. |
+| Lancement | `yarn build` puis `yarn test-local`. Script : `SERVICE_AWAIT_UPDATES=true AUTH_REPO=test mocha $(find dist -name '*.test.js') --timeout 20000 --exit --bail`, avec `STORAGE_REPO=local` et nyc (`package.json` scripts). Variantes `test-s3`, `test-azure` et `test-google`. Branche `v2026` : `npm run build` puis `npm test` (sans nyc ni variantes). |
+| Prérequis | Mongo et Redis réels. La CI (`.github/workflows/integration.yml`) utilise Node 16, mongo:3.7.9 et redis:3.2.12, avec `WINSTON_CONSOLE_LEVEL=none` et `EXPRESS_PORT=1337`. Branche `v2026` : un seul job Node 24, avec mongo:8.0 et redis:7. |
 | **Danger** | `clearRepo` fait `dropDatabase()` sur la base de `MONGO_URL`, qui vaut **`learninglocker_v2`** par défaut (`statements/repo/modelsRepo/utils/mongoModels/factory.ts:30`, `*/mongoModelsRepo/index.ts:13`, tests `mongoAuthRepo`). Il fait aussi `DEL {REDIS_PREFIX}:statement.new` (`eventsRepo/clearRepo/redis.ts:10-19`). Il faut une base et un Redis dédiés. |
 | Couverture HTTP | Activités, agents et State : tests supertest complets (GET, PUT, POST, DELETE, syntaxe alternative, ETag, erreurs). Statements : **4 fichiers HTTP seulement** (`getParts`, `readonly`, deux `bypassQueues`). Le reste (filtres, curseur, formats, voiding, conflits, pièces jointes, signatures, scopes, `authority`, queriables) est testé **au niveau service**. |
 | Authentification | `AUTH_REPO=test` court-circuite l'authentification. Seuls les tests `*/mongoAuthRepo/tests/getClient.test.ts` et `statements/repo/authRepo/getClient/mongo.test.ts` passent par Mongo (Basic, Bearer, client non fiable, organisation expirée, organisation ou LRS absents). |
@@ -508,9 +508,9 @@ Un seul TODO dans le code : `validateStatementBypassQueues.ts:8`. Il n'existe pa
 | winston 2 + `@types/winston@2.4.4` | `logger.ts`, `AppConfig.ts:5` (`LoggerInstance`) | API supprimée dans winston 3. | Winston 3 ou pino. |
 | `newrelic@7.5` (via jscommons) | `tracker.ts:8-14` | Ne prend pas en charge Node 24. | newrelic ≥ 12, ou suppression. |
 | `ioredis@4` + `@types/ioredis` | `utils/connectToRedis.ts`, `AppConfig.ts:2` | ioredis 5 embarque ses propres types. | ioredis 5. |
-| `typescript@4.3`, `@types/node@16`, `mocha@8`, `supertest@6`, `nyc`, `ts-node@9` | `package.json`, `tsconfig.json` (`extends @ht2-labs/typescript-project`) | Outillage figé sur Node 16. Configuration TypeScript de base externe. | TypeScript 5.x, configuration autonome. |
-| `patch-package` + `patches/@google-cloud+common+3.6.0.patch` | `postinstall` | Patch de débogage (`console.log`) appliqué à une bibliothèque de stockage Google. | À retirer en même temps que la mise à niveau de `@google-cloud/storage`. |
-| `Dockerfile` (`node:16`, `EXPOSE 80`), `docker-compose.yml` (mongo:4.4, redis:4.0), CI (mongo 3.7.9, redis 3.2.12) | racine, `.github/workflows/integration.yml` | Versions obsolètes. | Node 24 LTS, Mongo 8, Redis 7 ou 8. |
+| `typescript@4.3`, `@types/node@16`, `mocha@8`, `supertest@6`, `nyc`, `ts-node@9` | `package.json`, `tsconfig.json` (`extends @ht2-labs/typescript-project`) | Outillage figé sur Node 16. Configuration TypeScript de base externe. | TypeScript 5.x, configuration autonome. **Fait en v2026** : TypeScript 6.0, mocha 11, supertest 7, `tsconfig.json` autonome. |
+| `patch-package` + `patches/@google-cloud+common+3.6.0.patch` | `postinstall` | Patch de débogage (`console.log`) appliqué à une bibliothèque de stockage Google. | À retirer en même temps que la mise à niveau de `@google-cloud/storage`. **Fait en v2026** (retrait de Google Cloud Storage). |
+| `Dockerfile` (`node:16`, `EXPOSE 80`), `docker-compose.yml` (mongo:4.4, redis:4.0), CI (mongo 3.7.9, redis 3.2.12) | racine, `.github/workflows/integration.yml` | Versions obsolètes. | Node 24 LTS, Mongo 8, Redis 7 ou 8. **Fait en v2026** pour le `Dockerfile` et la CI ; `docker-compose.yml` reste à faire. |
 | Arrêt du processus | jscommons `handleListen` | `process.exit()` immédiat. | Arrêt propre : `server.close()`, attente des mises à jour en cours, fermeture de Mongo et Redis. Délai `TimeoutStopSec` côté systemd. |
 
 ### Points de vigilance pour la version 2026 (compatibilité)

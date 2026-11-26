@@ -13,7 +13,7 @@ export const getSequencingMetadata = (statement: Statement): { readonly [key: st
     return {};
   }
 
-  const choicesString = get(statement, ['result', 'response']);
+  const choicesString = get(statement, ['result', 'response']) as string;
   const choices = choicesString.split('[,]');
 
   /**

@@ -16,7 +16,7 @@ export const getChoiceQuestionMetadata = (
     return {};
   }
 
-  const choicesString = get(statement, ['result', 'response']);
+  const choicesString = get(statement, ['result', 'response']) as string;
   const choices = choicesString.split('[,]');
 
   return { 'https://learninglocker&46;net/choice-response': choices };

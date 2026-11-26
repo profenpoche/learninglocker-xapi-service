@@ -61,7 +61,7 @@ export default (config: FacadeConfig): Signature => {
         const statement = decodeDotsInStatement(model.statement);
         return { ...model, statement };
       });
-    } catch (err) {
+    } catch (err: any) {
       /* istanbul ignore next - Couldn't test without an unacceptable test duration. */
       if (err?.code === timeoutErrorCode) {
         throw new Timeout(config.maxTimeMs);

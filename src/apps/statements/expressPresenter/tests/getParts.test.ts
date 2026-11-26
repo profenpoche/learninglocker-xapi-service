@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/order
 import * as sourceMapSupport from 'source-map-support';
 sourceMapSupport.install();
 

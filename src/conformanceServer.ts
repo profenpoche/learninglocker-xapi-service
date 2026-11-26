@@ -1,4 +1,4 @@
-import './server'; // eslint-disable-line import/no-unassigned-import
+import './server';
 import { ObjectId } from 'mongodb';
 import connectToMongoDb from './utils/connectToMongoDb';
 

@@ -13,7 +13,7 @@ La documentation de Learning Locker lui-même se trouve dans le dépôt `profenp
 
 ## Fonctionnement en bref
 
-- **Express 4 + TypeScript 4.3**, Node 16. Quatre sous-applications dans `src/apps/` : `statements`, `states`, `activities` (profils d'activité), `agents` (profils d'agent et Person).
+- **Express 4 + TypeScript 6.0**, Node 24 (branche `v2026` ; TypeScript 4.3 et Node 16 à l'origine). Quatre sous-applications dans `src/apps/` : `statements`, `states`, `activities` (profils d'activité), `agents` (profils d'agent et Person).
 - **Authentification** à chaque requête par lecture directe de la base Learning Locker : `client` (clé et secret Basic en clair), `oAuthTokens` (Bearer), `organisations` (expiration), `lrs`. Pas de JWT, pas d'`APP_SECRET`.
 - **Écriture d'un statement** : validation, calcul du `hash` (object-hash), insertion dans `statements`, puis, sans attendre la fin : voiding, références, `fullActivities`, `lrs.statementCount`, pièces jointes, et notification du worker Learning Locker par Redis (`RPUSH {REDIS_PREFIX}:statement.new` + `PUBLISH {REDIS_PREFIX}:statement.notify`, message `{"statementId","organisationId"}`).
 - **State et profils** : collections `states`, `agentProfiles`, `activityProfiles` ; contenu JSON en base, contenu binaire dans le stockage fichiers ; ETag pour les profils.
@@ -30,7 +30,7 @@ La documentation de Learning Locker lui-même se trouve dans le dépôt `profenp
    - `REDIS_PREFIX` identique et non vide des deux côtés (défaut ici `LEARNINGLOCKER`, aucun côté Learning Locker) ;
    - ne pas utiliser `EVENTS_REPO=sqs` ni `ENABLE_QUEUE_PRIORITY=true` avec le worker actuel : les statements ne seraient jamais traités ;
    - les variables de stockage ont d'autres noms que les `FS_*` de Learning Locker (tableau de correspondance dans [02-donnees-config.md §3.2](02-donnees-config.md)).
-7. **Opérations destructrices** : `yarn test` et `dist/conformanceServer.js` font un `dropDatabase()` sur `MONGO_URL` (base `learninglocker_v2` par défaut). `AUTH_REPO=test` désactive l'authentification. Ne jamais les lancer avec une configuration de production.
+7. **Opérations destructrices** : `npm test` et `dist/conformanceServer.js` font un `dropDatabase()` sur `MONGO_URL` (base `learninglocker_v2` par défaut). `AUTH_REPO=test` désactive l'authentification. Ne jamais les lancer avec une configuration de production.
 8. **Filets de non-régression disponibles** : 325 fichiers de tests mocha, et la suite de conformité LRS de l'ADL (`test.sh`, à épingler sur un commit). Les statements sont surtout testés au niveau service : ajouter des tests HTTP et des réponses de référence enregistrées sur la v7.1.2.
 
 ## Méthode

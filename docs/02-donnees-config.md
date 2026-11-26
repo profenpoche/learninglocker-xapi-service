@@ -78,7 +78,7 @@ Le code de `jscommons` 6.0.0, `@learninglocker/xapi-statements` 7.8.0 et `@ht2-l
 
 Le `client` lu doit contenir `isTrusted` (refus si `=== false`), `authority` (**chaîne JSON** parsée, l.81), `scopes`, `lrs_id`, `organisation` et `title`.
 
-`src/conformanceServer.ts:40-46` fait un **`dropDatabase()`** puis insère `organisations`, `lrs` et `client`. `yarn test` appelle aussi `clearRepo`, donc `dropDatabase`. Aucun des deux ne doit tourner sur un `.env` de production.
+`src/conformanceServer.ts:40-46` fait un **`dropDatabase()`** puis insère `organisations`, `lrs` et `client`. `npm test` appelle aussi `clearRepo`, donc `dropDatabase`. Aucun des deux ne doit tourner sur un `.env` de production.
 
 ### 1.4 Documents `statements` écrits (comparaison avec `learninglocker/docs/02-donnees.md` §2.1)
 
@@ -356,7 +356,7 @@ Sémantique des helpers (`jscommons/dist/config`) :
 **Variables lues de façon implicite**
 - `NEW_RELIC_API_CUSTOM_ATTRIBUTES` était forcée par `tracker.ts:12`. L'agent newrelic lisait aussi ses propres `NEW_RELIC_*`. **Sans objet depuis D2** (New Relic retiré).
 - La chaîne d'identifiants du SDK AWS (`AWS_ACCESS_KEY_ID`, `AWS_REGION`, `AWS_PROFILE`…) servait de repli pour SQS et S3. **Sans objet depuis D2** (SDK AWS retiré).
-- `NODE_ENV` n'est utilisé que par `nodemon.json`.
+- `NODE_ENV` n'est utilisé que par `nodemon.json` (retiré en v2026 : plus aucun usage).
 - `EXPRESS_PORT` sert aussi à `test.sh` ; `GCLOUD_SERVICE_KEY` ne servait qu'au job CI Google, retiré avec D2.
 
 ### 4.2 Valeurs à aligner sur le `.env` LL
@@ -373,6 +373,8 @@ Sémantique des helpers (`jscommons/dist/config`) :
 | `ENABLE_QUEUE_PRIORITY` | — | à laisser désactivée (le worker n'écoute pas `_LOW`) |
 
 ## 5. Build et exécution
+
+> **Branche `v2026` (étape C).** npm et `package-lock.json` (mêmes versions runtime que l'ancien `yarn.lock`), Node 24 (`.nvmrc`, `engines`), TypeScript 6.0.3 avec un `tsconfig.json` autonome (CommonJS, `module` `node20`, `target` ES2023), ESLint 10 (`eslint.config.mjs`), `Dockerfile` multi-étapes (`node:24-bookworm-slim`, cible `test`, utilisateur `node`, `EXPOSE 8081`) et CI à un seul job. `nodemon.json`, `scripts/updateDeps.js`, `patches/`, semantic-release, nyc, codecov et husky sont retirés. Les puces ci-dessous décrivent l'état d'origine.
 
 - **`tsconfig.json`** étend `./node_modules/@ht2-labs/typescript-project/configs/tsconfig.json`.
   - Base : `target es5`, `module commonjs`, `strict`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noUnusedParameters`, `esModuleInterop`, `declaration`, `sourceMap`.
@@ -449,6 +451,8 @@ Statuts des dernières versions relevés via `npm view` le 26/11/2026.
 
 ### 6.2 Outils de build et de test
 
+> **Branche `v2026` (étape C)** : ce tableau est traité (voir l'encadré du §5). Le tableau décrit l'état d'origine.
+
 | Outil | Version | Action |
 |---|---|---|
 | `typescript` | 4.3.3 (plus 3.9.9 via `@ht2-labs/typescript-project`) | 5.x ou plus. Avec `useUnknownInCatchVariables` (strict, TS ≥4.4), `err?.code` ne compile plus (`getStatements/mongo/index.ts:66`). Passer `target` à ES2023 |
@@ -488,7 +492,7 @@ Statuts des dernières versions relevés via `npm view` le 26/11/2026.
 3. **Contrat Redis avec le worker.** Le défaut `REDIS_PREFIX=LEARNINGLOCKER` diffère de LL. `EVENTS_REPO` n'a pas le même sens des deux côtés (`sentinel` ignoré par xapi). `ENABLE_QUEUE_PRIORITY` et le mode SQS laissent des statements jamais traités par le worker actuel.
 4. **ETag des documents.** La réécriture `findOneAndUpdate` du driver 6+ porte sur 26 sites et toute la gestion `If-Match`/`If-None-Match`. Il faut la couvrir par la suite de conformité ADL (`test.sh`, à épingler sur un commit).
 5. **Index.** Aucun index n'existe sur `states`, `agentProfiles` et `activityProfiles`, et `statement.id` n'est pas unique. Toute création d'index en 2026 doit d'abord vérifier les données (doublons) et l'existant (`IndexOptionsConflict`).
-6. **Opérations destructrices.** `conformanceServer.js` et `yarn test` font un `dropDatabase` sur `MONGO_URL`. `AUTH_REPO=test` désactive l'authentification réelle. À neutraliser en production (garde-fous dans le code ou le déploiement).
+6. **Opérations destructrices.** `conformanceServer.js` et `npm test` font un `dropDatabase` sur `MONGO_URL`. `AUTH_REPO=test` désactive l'authentification réelle. À neutraliser en production (garde-fous dans le code ou le déploiement).
 7. **Pertes silencieuses.**
    - Les mises à jour secondaires et l'écriture des pièces jointes ne sont pas attendues ; il n'y a pas d'arrêt propre (pm2 `watch .env`, cluster).
    - L'anomalie probable `fullActivities` (update vide) fait perdre le lot.
@@ -496,7 +500,7 @@ Statuts des dernières versions relevés via `npm view` le 26/11/2026.
 8. **Dette de dépendances.**
    - `jscommons` est abandonné (mongodb 4, winston 2, aws-sdk v2, helmet 3, knex 0.19).
    - `@azure/storage-blob` 10 impose une réécriture complète.
-   - La CI repose sur Node 16, `mongo:3.7.9` et des actions v2/v3 ; renovate dépend d'un preset `@ht2-labs` externe.
+   - La CI repose sur Node 16, `mongo:3.7.9` et des actions v2/v3 (corrigé en v2026 : Node 24, mongo:8.0, actions v7) ; renovate dépend d'un preset `@ht2-labs` externe.
    - Le service n'a jamais été testé contre MongoDB ≥5. Points à valider sur 8.x : clés avec `.` ou `$` dans le `content` des states et profils (rejetées avant 5.0, acceptées depuis), comportement des `maxTimeMS`.
 9. **Configuration.**
    - Chaîne vide : `''` désactive les booléens et met le port à 0.

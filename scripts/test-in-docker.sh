@@ -5,6 +5,9 @@
 #   IMAGE=ll-legacy/xapi-service:v7.1.2 MONGO_IMAGE=mongo:4.2 ./scripts/test-in-docker.sh
 #   IMAGE=xapi-service:v2026 MONGO_IMAGE=mongo:8.0 REDIS_IMAGE=redis:7-alpine ./scripts/test-in-docker.sh
 #
+#   L'image doit contenir dist et mocha : avec le Dockerfile du dépôt, la construire avec
+#   `docker build --target test` (l'image finale ne contient pas les devDependencies).
+#
 # Variables : IMAGE (obligatoire), MONGO_IMAGE (mongo:8.0), REDIS_IMAGE (redis:7-alpine),
 #             TEST_CMD (commande de test dans l'image), LOG (fichier de sortie).
 set -euo pipefail

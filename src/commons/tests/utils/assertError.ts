@@ -1,5 +1,6 @@
 import assert from 'assert';
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type -- tout constructeur d'erreur.
 export default (expectedConstructor: Function, promise: Promise<any>): Promise<void> => {
   return promise.then(() => {
     assert(false, 'Expected an error to be thrown');

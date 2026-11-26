@@ -3,29 +3,23 @@
   "version": "0.0.0-development",
   "description": "A service for the xAPI",
   "main": "dist/server.js",
-  "typings": "dist/server.d.ts",
   "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/LearningLocker/xapi-service.git"
+    "url": "https://github.com/profenpoche/learninglocker-xapi-service.git"
   },
-  "files": [
-    "dist",
-    ".env.example",
-    "package-lock.json"
-  ],
   "scripts": {
     "start": "node dist/server.js",
-    "start:dev": "nodemon",
+    "dev": "tsc -w",
     "build": "tsc",
     "test": "SERVICE_AWAIT_UPDATES=true AUTH_REPO=test mocha $(find dist -name '*.test.js') --timeout 20000 --exit --bail",
-    "test-local": "STORAGE_REPO=local nyc npm run test",
-    "cover-local": "nyc npm run test-local",
+    "test-local": "STORAGE_REPO=local npm run test",
     "clean": "rm -rf dist",
-    "lint": "eslint --cache --quiet --fix src",
-    "lint-ci": "eslint --quiet src",
-    "semantic-release": "ht2-release-public-circleci-lib",
-    "codecov": "nyc report --reporter=text-lcov > coverage.lcov && codecov"
+    "lint": "eslint src",
+    "lint:fix": "eslint --fix src"
   },
   "dependencies": {
     "@learninglocker/xapi-validation": "^4.0.0",
@@ -56,65 +50,30 @@
     "winston": "2.4.5"
   },
   "devDependencies": {
-    "@commitlint/config-conventional": "12.1.4",
-    "@ht2-labs/semantic-release": "3.0.12",
-    "@ht2-labs/typescript-project": "2.0.60",
-    "@types/accept-language-parser": "1.5.3",
-    "@types/atob": "2.1.2",
-    "@types/btoa": "1.2.3",
-    "@types/cors": "2.8.12",
-    "@types/dotenv": "6.1.1",
-    "@types/express": "4.17.13",
-    "@types/fs-extra": "8.1.2",
-    "@types/ioredis": "3.2.24",
-    "@types/jsonwebtoken": "8.5.5",
-    "@types/lodash": "4.14.176",
-    "@types/mime-types": "2.1.1",
-    "@types/mocha": "8.2.3",
-    "@types/node": "16.18.13",
-    "@types/object-hash": "1.3.4",
-    "@types/source-map-support": "0.5.6",
-    "@types/supertest": "2.0.11",
+    "@eslint/js": "^10.0.1",
+    "@types/accept-language-parser": "1.5.8",
+    "@types/atob": "2.1.4",
+    "@types/bluebird": "3.5.42",
+    "@types/btoa": "1.2.5",
+    "@types/cors": "2.8.19",
+    "@types/express": "4.17.25",
+    "@types/fs-extra": "8.1.5",
+    "@types/ioredis": "4.28.10",
+    "@types/jsonwebtoken": "8.5.9",
+    "@types/lodash": "4.17.27",
+    "@types/mime-types": "2.1.4",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.19.4",
+    "@types/object-hash": "2.2.1",
+    "@types/source-map-support": "0.5.10",
+    "@types/supertest": "^6.0.3",
     "@types/uuid": "8.3.4",
-    "@types/winston": "2.4.4",
-    "@typescript-eslint/eslint-plugin": "4.22.0",
-    "@typescript-eslint/parser": "4.22.0",
-    "codecov": "3.8.2",
-    "colors": "1.4.0",
-    "commitlint": "12.1.4",
-    "eslint": "7.29.0",
-    "eslint-config-prettier": "8.3.0",
-    "eslint-plugin-deprecation": "1.3.1",
-    "eslint-plugin-functional": "3.2.1",
-    "eslint-plugin-import": "2.24.0",
-    "eslint-plugin-prettier": "3.4.1",
-    "husky": "4.3.8",
-    "mocha": "8.4.0",
-    "nodemon": "2.0.16",
-    "nyc": "15.1.0",
-    "prettier": "2.2.1",
-    "pretty-quick": "3.1.3",
-    "rimraf": "3.0.2",
-    "shelljs": "0.8.4",
-    "simple-git": "3.5.0",
-    "supertest": "6.2.3",
-    "ts-node": "9.1.1",
-    "tsconfig-paths": "3.9.0",
-    "typescript": "4.3.3"
-  },
-  "resolutions": {
-    "normalize-url": "^6.0.1",
-    "@npmcli/git": "^2.0.8",
-    "@npmcli/arborist": "^2.8.0"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "husky": {
-    "hooks": {
-      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS",
-      "pre-commit": "pretty-quick --staged && yarn lint"
-    }
+    "eslint": "^10.15.0",
+    "mocha": "^11.8.0",
+    "prettier": "^3.10.1",
+    "supertest": "^7.3.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
   },
   "prettier": {
     "trailingComma": "all",
@@ -146,72 +105,5 @@
       ]
     }
   },
-  "eslintConfig": {
-    "root": true,
-    "parser": "@typescript-eslint/parser",
-    "parserOptions": {
-      "project": "./tsconfig.json"
-    },
-    "plugins": [
-      "@typescript-eslint",
-      "functional",
-      "import",
-      "deprecation"
-    ],
-    "extends": [
-      "eslint:recommended",
-      "plugin:@typescript-eslint/recommended",
-      "plugin:functional/recommended",
-      "prettier",
-      "plugin:import/errors",
-      "plugin:import/warnings",
-      "plugin:import/typescript"
-    ],
-    "rules": {
-      "no-magic-numbers": [
-        "error",
-        {
-          "ignore": [
-            -1,
-            0,
-            1
-          ]
-        }
-      ],
-      "complexity": "error",
-      "deprecation/deprecation": "error",
-      "@typescript-eslint/explicit-module-boundary-types": "warn",
-      "no-async-promise-executor": "warn",
-      "no-use-before-define": "error",
-      "functional/functional-parameters": "off",
-      "functional/no-expression-statement": "off",
-      "functional/no-conditional-statement": "off",
-      "functional/prefer-type-literal": "off",
-      "functional/no-throw-statement": "off",
-      "functional/no-try-statement": "off",
-      "functional/no-let": "off",
-      "functional/no-loop-statement": "off",
-      "functional/prefer-readonly-type": [
-        "error",
-        {
-          "ignoreCollections": true
-        }
-      ],
-      "functional/immutable-data": "warn",
-      "functional/no-mixed-type": "off",
-      "no-console": [
-        "error",
-        {
-          "allow": [
-            "debug",
-            "info",
-            "warn",
-            "error"
-          ]
-        }
-      ],
-      "import/order": "error",
-      "import/no-unassigned-import": "error"
-    }
-  }
+  "private": true
 }

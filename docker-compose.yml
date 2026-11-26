@@ -1,24 +1,23 @@
-version: '3.6'
+# Dépendances de développement : MongoDB 8.0 et Redis 7, comme la cible de production.
+# Le replica set n'est pas requis par xapi-service.
 services:
   mongo:
-    command: --bind_ip_all --replSet rs0
+    image: mongo:8.0
     container_name: ll_mongo
-    image: mongo:4.4
     ports:
-      - 27017:27017
+      - 127.0.0.1:27017:27017
+    ulimits:
+      nofile: { soft: 64000, hard: 64000 }
     volumes:
-      - mongo-config:/data/configdb:rw
       - mongo-data:/data/db:rw
   redis:
-    # activate persistency
-    command: redis-server --appendonly yes
+    image: redis:7-alpine
     container_name: ll_redis
-    image: redis:4.0
+    command: redis-server --appendonly yes --maxmemory-policy noeviction
     ports:
-      - 6379:6379
+      - 127.0.0.1:6379:6379
     volumes:
       - redis-data:/data:rw
 volumes:
-  mongo-config: {}
   mongo-data: {}
   redis-data: {}

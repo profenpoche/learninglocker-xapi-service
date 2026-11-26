@@ -15,7 +15,7 @@ export const getNumericQuestionMetadata = (
     return {};
   }
 
-  const numericQuestionString = get(statement, ['result', 'response']);
+  const numericQuestionString = get(statement, ['result', 'response']) as string;
 
   if (!numericQuestionString.includes('[:]')) {
     return { 'https://learninglocker&46;net/numeric-response': parseFloat(numericQuestionString) };

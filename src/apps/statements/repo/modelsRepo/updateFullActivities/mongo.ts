@@ -11,6 +11,8 @@ import Signature from './Signature';
 const getPatchUpdate = <T>(patch: Dictionary<T>, parentKeys: string[]) =>
   mapKeys<T>(patch as any, (_value: T, key: number) => `${parentKeys.join('.')}.${key}`);
 
+// Code mort conservé tel quel (fullActivities.context n'est plus écrit).
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const createMongoAddToSet = (fullActivity: FullActivityDatabase) => ({
   ...(fullActivity.context?.contextActivities?.parent !== undefined
     ? {

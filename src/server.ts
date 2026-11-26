@@ -1,7 +1,7 @@
 import * as sourceMapSupport from 'source-map-support';
 sourceMapSupport.install();
 
-import tracker from './tracker'; // eslint-disable-line import/order
+import tracker from './tracker';
 import express from 'express';
 import handleListen from './commons/expressPresenter/utils/handleListen';
 import app from './apps/app';
