@@ -33,23 +33,6 @@ export const repoFactoryConfig: RepoFactoryConfig = {
     local: {
       storageDir: config.localStorageRepo.storageDir,
     },
-    s3: {
-      awsConfig: config.s3StorageRepo.awsConfig,
-      bucketName: config.s3StorageRepo.bucketName,
-      subFolder: config.storageSubFolders.statements,
-    },
-    google: {
-      bucketName: config.googleStorageRepo.bucketName,
-      keyFileName: config.googleStorageRepo.keyFileName,
-      projectId: config.googleStorageRepo.projectId,
-      subFolder: config.googleStorageRepo.subFolder,
-    },
-    azure: {
-      account: config.azureStorageRepo.account,
-      accountKey: config.azureStorageRepo.accountKey,
-      containerName: config.azureStorageRepo.containerName,
-      subFolder: config.azureStorageRepo.subFolder,
-    },
   },
 };
 

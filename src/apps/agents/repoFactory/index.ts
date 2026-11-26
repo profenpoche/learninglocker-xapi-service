@@ -1,15 +1,9 @@
-import { ContainerURL, ServiceURL, SharedKeyCredential, StorageURL } from '@azure/storage-blob';
-import { Storage } from '@google-cloud/storage';
-import { S3Client } from '@aws-sdk/client-s3';
 import connectToDb from '../../../commons/mongoRepo/utils/connectToDb';
 import config from '../../../config';
 import logger from '../../../logger';
-import azureStorageRepo from '../azureStorageRepo';
-import googleStorageRepo from '../googleStorageRepo';
 import localStorageRepo from '../localStorageRepo';
 import mongoAuthRepo from '../mongoAuthRepo';
 import mongoModelsRepo from '../mongoModelsRepo';
-import s3StorageRepo from '../s3StorageRepo';
 import testAuthRepo from '../testAuthRepo';
 import AuthRepo from './AuthRepo';
 import ModelsRepo from './ModelsRepo';
@@ -51,41 +45,6 @@ const getModelsRepo = (): ModelsRepo => {
 /* istanbul ignore next */
 const getStorageRepo = (): StorageRepo => {
   switch (config.repoFactory.storageRepoName) {
-    case 's3':
-      return s3StorageRepo({
-        bucketName: config.s3StorageRepo.bucketName,
-        client: new S3Client(config.s3StorageRepo.awsConfig),
-        subFolder: config.storageSubFolders.agents,
-      });
-    case 'google':
-      return googleStorageRepo({
-        bucketName: config.googleStorageRepo.bucketName,
-        storage: new Storage({
-          keyFilename: config.googleStorageRepo.keyFileName,
-          projectId: config.googleStorageRepo.projectId,
-        }),
-        subFolder: config.googleStorageRepo.subFolder.replace(/^\//, ''),
-      });
-    case 'azure': {
-      const credential = new SharedKeyCredential(
-        config.azureStorageRepo.account,
-        config.azureStorageRepo.accountKey,
-      );
-      const pipeline = StorageURL.newPipeline(credential);
-      const serviceURL = new ServiceURL(
-        `https://${config.azureStorageRepo.account}.blob.core.windows.net`,
-        pipeline,
-      );
-      const containerUrl = ContainerURL.fromServiceURL(
-        serviceURL,
-        config.azureStorageRepo.containerName,
-      );
-
-      return azureStorageRepo({
-        containerUrl,
-        subFolder: config.azureStorageRepo.subFolder.replace(/^\//, ''),
-      });
-    }
     default:
     case 'local':
       return localStorageRepo(config.localStorageRepo);

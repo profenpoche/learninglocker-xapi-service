@@ -1,9 +1,7 @@
-import { S3ClientConfig } from '@aws-sdk/client-s3';
 import { Redis } from 'ioredis';
 import Tracker from '../commons/tracker/Tracker';
 import { Db } from 'mongodb';
 import { LoggerInstance } from 'winston';
-import { SQSClient } from '@aws-sdk/client-sqs';
 
 export default interface AppConfig {
   readonly repo: {
@@ -19,24 +17,8 @@ export default interface AppConfig {
       readonly state: string;
       readonly statements: string;
     };
-    readonly azure: {
-      readonly account: string;
-      readonly accountKey: string;
-      readonly containerName: string;
-      readonly subFolder: string;
-    };
-    readonly google: {
-      readonly bucketName: string;
-      readonly keyFileName: string;
-      readonly projectId: string;
-      readonly subFolder: string;
-    };
     readonly local: {
       readonly storageDir: string;
-    };
-    readonly s3: {
-      readonly awsConfig: S3ClientConfig;
-      readonly bucketName: string;
     };
     readonly mongo: {
       readonly db: () => Promise<Db>;
@@ -45,11 +27,6 @@ export default interface AppConfig {
     readonly redis: {
       readonly prefix: string;
       readonly client: () => Promise<Redis>;
-      readonly isQueuePriorityEnabled: boolean;
-    };
-    readonly sqs: {
-      readonly prefix: string;
-      readonly client: () => Promise<SQSClient>;
       readonly isQueuePriorityEnabled: boolean;
     };
   };

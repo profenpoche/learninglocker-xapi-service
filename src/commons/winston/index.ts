@@ -1,6 +1,5 @@
 import moment from 'moment';
 import winston from 'winston';
-import CloudWatchTransport from 'winston-aws-cloudwatch';
 import Config from './Config';
 
 const getTime = () => {
@@ -19,24 +18,10 @@ const createConsoleTransport = (config: Config): winston.TransportInstance => {
   });
 };
 
-const createAwsTransport = (config: Config): winston.TransportInstance => {
-  return new CloudWatchTransport({
-    awsConfig: config.cloudWatch.awsConfig,
-    createLogGroup: true,
-    createLogStream: true,
-    level: config.cloudWatch.level,
-    logGroupName: config.cloudWatch.logGroupName,
-    logStreamName: config.cloudWatch.logStreamName,
-  });
-};
-
 export default (config: Config) => {
   winston.cli();
   return new winston.Logger({
     exitOnError: false,
-    transports: [
-      createConsoleTransport(config),
-      ...(!config.cloudWatch.enabled ? [] : [createAwsTransport(config)]),
-    ],
+    transports: [createConsoleTransport(config)],
   });
 };

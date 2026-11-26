@@ -287,14 +287,16 @@ Sémantique des helpers (`jscommons/dist/config`) :
 
 ### 4.1 Inventaire (`src/config.ts`, sauf mention contraire)
 
+> **Décision D2 (branche `v2026`).** Seuls le stockage local et la file d'événements Redis sont conservés. Le stockage S3, Azure Blob et Google Cloud Storage, la file SQS, le tracker New Relic et le transport de logs CloudWatch ont été retirés. Les variables correspondantes sont marquées « Retirée (D2) » ci-dessous. Le démarrage échoue avec un message explicite si `STORAGE_REPO` vaut `s3`, `google` ou `azure`, si `EVENTS_REPO=sqs`, si `NEW_RELIC_LICENSE_KEY` n'est pas vide ou si `WINSTON_CLOUDWATCH_ENABLED` est vraie. Les autres variables retirées sont simplement ignorées. Les numéros de ligne renvoient à `src/config.ts` **avant** ce retrait.
+
 | Variable | Défaut | Ligne | Rôle | `.env.example` |
 |---|---|---|---|---|
 | `EXPRESS_PORT`, sinon `PORT` | 8081 | 17-20 | port HTTP (le Dockerfile expose 80) | oui (`EXPRESS_PORT=8081`) ; `PORT` non |
-| `NEW_RELIC_LICENSE_KEY` | `''` | 24 | active New Relic s'il n'est pas vide | non |
+| `NEW_RELIC_LICENSE_KEY` | `''` | 24 | **Retirée (D2), n'est plus prise en charge** (ancien rôle : activait New Relic s'il n'était pas vide). **Le démarrage échoue si elle n'est pas vide.** | non |
 | `MONGO_URL` | `mongodb://localhost:27017/learninglocker_v2` | 25-26 | URI Mongo | oui (l.11, avec `replicaSet=rs0`) |
-| `GLOBAL_AWS_REGION` | — | 28 | région par défaut pour S3, CloudWatch et SQS | commentée (l.107) |
-| `GLOBAL_AWS_IAM_ACCESS_KEY_ID` | — | 29 | idem | commentée |
-| `GLOBAL_AWS_IAM_SECRET_ACCESS_KEY` | — | 30 | idem | commentée |
+| `GLOBAL_AWS_REGION` | — | 28 | **Retirée (D2), n'est plus prise en charge** (ancien rôle : région par défaut pour S3, CloudWatch et SQS) ; ignorée | retirée du `.env.example` |
+| `GLOBAL_AWS_IAM_ACCESS_KEY_ID` | — | 29 | **Retirée (D2), n'est plus prise en charge** ; ignorée | retirée du `.env.example` |
+| `GLOBAL_AWS_IAM_SECRET_ACCESS_KEY` | — | 30 | **Retirée (D2), n'est plus prise en charge** ; ignorée | retirée du `.env.example` |
 | `DEFAULT_TIMEOUT_MS` | 55000 | 33 | `maxTimeMS` de `GET /statements` | non |
 | `ENABLE_QUEUE_PRIORITY` | false (`=== 'true'`) | 34 | clés et files `_LOW` | commentée (l.97) |
 | `EXPRESS_ALLOW_FORM_BODY` | false | 36 | corps `content=` en formulaire | non |
@@ -302,28 +304,28 @@ Sémantique des helpers (`jscommons/dist/config`) :
 | `EXPRESS_BODY_PARSER_LIMIT` | `5mb` | 38 | **lue mais non utilisée** (aucun body-parser) | non |
 | `EXPRESS_MORGAN_DIRECTORY` | `<cwd>/storage/accessLogs` | 39 | **non utilisée** (morgan non monté) | commentée |
 | `XAPI_PREFIX` | `/data` | 41 | préfixe des routes `…/xAPI/*` (`apps/app.ts:93-98`) | non |
-| `FS_AZURE_ACCOUNT` | `''` | 44 | Azure | commentée |
-| `FS_AZURE_ACCOUNT_KEY` | `''` | 45 | Azure | commentée |
-| `FS_AZURE_CONTAINER_NAME` | `ll` | 46 | Azure | commentée |
-| `FS_AZURE_CONTAINER_SUBFOLDER` | `storage` | 47 | ignorée sur le chemin actif | commentée |
-| `FS_GOOGLE_CLOUD_BUCKET` | `xapi-server` | 50 | GCS | commentée |
-| `FS_GOOGLE_CLOUD_KEY_FILENAME` | `<cwd>/google.keyfile.json` | 51 | GCS | commentée |
-| `FS_GOOGLE_CLOUD_PROJECT_ID` | `ll` | 52 | GCS | commentée |
-| `FS_GOOGLE_CLOUD_BUCKET_SUBFOLDER` | `storage` | 53 | ignorée sur le chemin actif | commentée |
+| `FS_AZURE_ACCOUNT` | `''` | 44 | **Retirée (D2), n'est plus prise en charge** (Azure) ; ignorée. Le démarrage échoue si `STORAGE_REPO=azure` | retirée du `.env.example` |
+| `FS_AZURE_ACCOUNT_KEY` | `''` | 45 | **Retirée (D2), n'est plus prise en charge** (Azure) ; ignorée. Le démarrage échoue si `STORAGE_REPO=azure` | retirée du `.env.example` |
+| `FS_AZURE_CONTAINER_NAME` | `ll` | 46 | **Retirée (D2), n'est plus prise en charge** (Azure) ; ignorée. Le démarrage échoue si `STORAGE_REPO=azure` | retirée du `.env.example` |
+| `FS_AZURE_CONTAINER_SUBFOLDER` | `storage` | 47 | **Retirée (D2), n'est plus prise en charge** (Azure) ; ignorée. Le démarrage échoue si `STORAGE_REPO=azure` | retirée du `.env.example` |
+| `FS_GOOGLE_CLOUD_BUCKET` | `xapi-server` | 50 | **Retirée (D2), n'est plus prise en charge** (GCS) ; ignorée. Le démarrage échoue si `STORAGE_REPO=google` | retirée du `.env.example` |
+| `FS_GOOGLE_CLOUD_KEY_FILENAME` | `<cwd>/google.keyfile.json` | 51 | **Retirée (D2), n'est plus prise en charge** (GCS) ; ignorée. Le démarrage échoue si `STORAGE_REPO=google` | retirée du `.env.example` |
+| `FS_GOOGLE_CLOUD_PROJECT_ID` | `ll` | 52 | **Retirée (D2), n'est plus prise en charge** (GCS) ; ignorée. Le démarrage échoue si `STORAGE_REPO=google` | retirée du `.env.example` |
+| `FS_GOOGLE_CLOUD_BUCKET_SUBFOLDER` | `storage` | 53 | **Retirée (D2), n'est plus prise en charge** (GCS) ; ignorée. Le démarrage échoue si `STORAGE_REPO=google` | retirée du `.env.example` |
 | `LANG` | `en` | 55 | non utilisée (et c'est aussi la variable de locale système) | non |
 | `FS_LOCAL_STORAGE_DIR` | `<cwd>/storage` | 57 | racine du stockage local | commentée |
 | `MONGO_DB` | nom extrait de `MONGO_URL` | 60 | nom de la base | oui (l.12) |
 | `REDIS_PREFIX` | `LEARNINGLOCKER` | 64 | préfixe des clés d'événements | commentée (l.18) |
 | `REDIS_URL` | `redis://127.0.0.1:6379/0` | 65 | Redis (mot de passe et base dans l'URL) | commentée |
-| `QUEUE_NAMESPACE` | `DEV` | 73 | préfixe des files SQS | commentée |
+| `QUEUE_NAMESPACE` | `DEV` | 73 | **Retirée (D2), n'est plus prise en charge** (ancien rôle : préfixe des files SQS) ; ignorée. Le démarrage échoue si `EVENTS_REPO=sqs` | retirée du `.env.example` |
 | `AUTH_REPO` | `mongo` | 76 | **`test` = authentification factice par jetons codés en dur** | non |
-| `EVENTS_REPO` | `redis` | 77 | `redis` ou `sqs` ; toute autre valeur donne Redis | commentée |
+| `EVENTS_REPO` | `redis` | 77 | `redis` seulement ; toute autre valeur donne Redis. **`sqs` est retiré (D2) : le démarrage échoue avec `EVENTS_REPO=sqs`** | commentée |
 | `MODELS_REPO` | `mongo` | 78 | seul `mongo` est implémenté | commentée (mentionne `memory`, non implémenté) |
-| `STORAGE_REPO` | `local` | 79 | `local`, `s3`, `google` ou `azure` | commentée |
-| `FS_S3_REGION` | `GLOBAL_AWS_REGION` | 84 | S3 | commentée |
-| `FS_S3_ACCESS_KEY_ID` | `GLOBAL_AWS_IAM_ACCESS_KEY_ID` | 87 | S3 | commentée |
-| `FS_S3_SECRET_ACCESS_KEY` | `GLOBAL_AWS_IAM_SECRET_ACCESS_KEY` | 88-91 | S3 | commentée |
-| `FS_S3_BUCKET` | `xapi-service` | 94 | S3 | commentée |
+| `STORAGE_REPO` | `local` | 79 | `local` seulement ; toute autre valeur donne `local`. **`s3`, `google` et `azure` sont retirés (D2) : le démarrage échoue avec ces valeurs** | commentée |
+| `FS_S3_REGION` | `GLOBAL_AWS_REGION` | 84 | **Retirée (D2), n'est plus prise en charge** (S3) ; ignorée. Le démarrage échoue si `STORAGE_REPO=s3` | retirée du `.env.example` |
+| `FS_S3_ACCESS_KEY_ID` | `GLOBAL_AWS_IAM_ACCESS_KEY_ID` | 87 | **Retirée (D2), n'est plus prise en charge** (S3) ; ignorée. Le démarrage échoue si `STORAGE_REPO=s3` | retirée du `.env.example` |
+| `FS_S3_SECRET_ACCESS_KEY` | `GLOBAL_AWS_IAM_SECRET_ACCESS_KEY` | 88-91 | **Retirée (D2), n'est plus prise en charge** (S3) ; ignorée. Le démarrage échoue si `STORAGE_REPO=s3` | retirée du `.env.example` |
+| `FS_S3_BUCKET` | `xapi-service` | 94 | **Retirée (D2), n'est plus prise en charge** (S3) ; ignorée. Le démarrage échoue si `STORAGE_REPO=s3` | retirée du `.env.example` |
 | `SERVICE_AWAIT_UPDATES` (alias `SERVICE_AWAIT_UODATES`, faute de frappe) | false | 97-100 | attend les mises à jour secondaires avant de répondre | non |
 | `STATEMENTS_SERVICE_LOWERCASE_ACTORS` | false | 101-104 | IFI en minuscules (modifie le hash) | non |
 | `STATEMENTS_SERVICE_UPDATE_ACTIVITIES` | true | 105 | `fullActivities` | non |
@@ -339,23 +341,23 @@ Sémantique des helpers (`jscommons/dist/config`) :
 | `SUB_FOLDER_AGENTS` | `/agents` | 117 | voir §3 | commentée |
 | `SUB_FOLDER_STATE` | `/state` | 118 | voir §3 | commentée |
 | `SUB_FOLDER_STATEMENTS` | `/statements` | 119 | voir §3 | commentée |
-| `NEW_RELIC_LOG` | `<cwd>/storage/newrelic-agent.log` | 124 | réinjectée dans `process.env` (`src/tracker.ts:9-12`) | non |
-| `NEW_RELIC_LOG_LEVEL` | `info` | 125 | idem | non |
-| `NEW_RELIC_NO_CONFIG_FILE` | `true` | 126 | idem | non |
-| `WINSTON_CLOUDWATCH_ACCESS_KEY_ID` | `GLOBAL_AWS_IAM_ACCESS_KEY_ID` | 132-135 | logs CloudWatch | commentée |
-| `WINSTON_CLOUDWATCH_REGION` | `GLOBAL_AWS_REGION` | 136 | idem | commentée |
-| `WINSTON_CLOUDWATCH_SECRET_ACCESS_KEY` | `GLOBAL_AWS_IAM_SECRET_ACCESS_KEY` | 137-140 | idem | commentée |
-| `WINSTON_CLOUDWATCH_ENABLED` | false | 142 | idem | commentée |
-| `WINSTON_CLOUDWATCH_LEVEL` | `info` | 143 | idem | commentée |
-| `WINSTON_CLOUDWATCH_LOG_GROUP_NAME` | `xapi-service` | 144 | idem | commentée |
-| `WINSTON_CLOUDWATCH_LOG_STREAM_NAME` | `os.hostname()` | 145 | idem | commentée |
+| `NEW_RELIC_LOG` | `<cwd>/storage/newrelic-agent.log` | 124 | **Retirée (D2), n'est plus prise en charge** ; ignorée (n'est plus réinjectée dans `process.env`) | non |
+| `NEW_RELIC_LOG_LEVEL` | `info` | 125 | **Retirée (D2), n'est plus prise en charge** ; ignorée | non |
+| `NEW_RELIC_NO_CONFIG_FILE` | `true` | 126 | **Retirée (D2), n'est plus prise en charge** ; ignorée | non |
+| `WINSTON_CLOUDWATCH_ACCESS_KEY_ID` | `GLOBAL_AWS_IAM_ACCESS_KEY_ID` | 132-135 | **Retirée (D2), n'est plus prise en charge** (logs CloudWatch) ; ignorée. Le démarrage échoue si `WINSTON_CLOUDWATCH_ENABLED` est vraie | retirée du `.env.example` |
+| `WINSTON_CLOUDWATCH_REGION` | `GLOBAL_AWS_REGION` | 136 | **Retirée (D2), n'est plus prise en charge** (logs CloudWatch) ; ignorée. Le démarrage échoue si `WINSTON_CLOUDWATCH_ENABLED` est vraie | retirée du `.env.example` |
+| `WINSTON_CLOUDWATCH_SECRET_ACCESS_KEY` | `GLOBAL_AWS_IAM_SECRET_ACCESS_KEY` | 137-140 | **Retirée (D2), n'est plus prise en charge** (logs CloudWatch) ; ignorée. Le démarrage échoue si `WINSTON_CLOUDWATCH_ENABLED` est vraie | retirée du `.env.example` |
+| `WINSTON_CLOUDWATCH_ENABLED` | false | 142 | **Retirée (D2), n'est plus prise en charge** (ancien rôle : activait les logs CloudWatch). **Le démarrage échoue si elle vaut vrai** (`true`, `1`…) | retirée du `.env.example` |
+| `WINSTON_CLOUDWATCH_LEVEL` | `info` | 143 | **Retirée (D2), n'est plus prise en charge** (logs CloudWatch) ; ignorée. Le démarrage échoue si `WINSTON_CLOUDWATCH_ENABLED` est vraie | retirée du `.env.example` |
+| `WINSTON_CLOUDWATCH_LOG_GROUP_NAME` | `xapi-service` | 144 | **Retirée (D2), n'est plus prise en charge** (logs CloudWatch) ; ignorée. Le démarrage échoue si `WINSTON_CLOUDWATCH_ENABLED` est vraie | retirée du `.env.example` |
+| `WINSTON_CLOUDWATCH_LOG_STREAM_NAME` | `os.hostname()` | 145 | **Retirée (D2), n'est plus prise en charge** (logs CloudWatch) ; ignorée. Le démarrage échoue si `WINSTON_CLOUDWATCH_ENABLED` est vraie | retirée du `.env.example` |
 | `WINSTON_CONSOLE_LEVEL` | `info` | 148 | niveau des logs console | commentée |
 
 **Variables lues de façon implicite**
-- `NEW_RELIC_API_CUSTOM_ATTRIBUTES` est forcée par `tracker.ts:12`. L'agent newrelic lit aussi ses propres `NEW_RELIC_*`.
-- La chaîne d'identifiants du SDK AWS (`AWS_ACCESS_KEY_ID`, `AWS_REGION`, `AWS_PROFILE`…) sert de repli pour SQS et S3.
+- `NEW_RELIC_API_CUSTOM_ATTRIBUTES` était forcée par `tracker.ts:12`. L'agent newrelic lisait aussi ses propres `NEW_RELIC_*`. **Sans objet depuis D2** (New Relic retiré).
+- La chaîne d'identifiants du SDK AWS (`AWS_ACCESS_KEY_ID`, `AWS_REGION`, `AWS_PROFILE`…) servait de repli pour SQS et S3. **Sans objet depuis D2** (SDK AWS retiré).
 - `NODE_ENV` n'est utilisé que par `nodemon.json`.
-- `EXPRESS_PORT` sert aussi à `test.sh` ; `GCLOUD_SERVICE_KEY` ne sert qu'en CI.
+- `EXPRESS_PORT` sert aussi à `test.sh` ; `GCLOUD_SERVICE_KEY` ne servait qu'au job CI Google, retiré avec D2.
 
 ### 4.2 Valeurs à aligner sur le `.env` LL
 

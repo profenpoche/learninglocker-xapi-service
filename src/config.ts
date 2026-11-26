@@ -1,5 +1,3 @@
-import * as os from 'os';
-import { S3ClientConfig } from '@aws-sdk/client-s3';
 import { config } from 'dotenv';
 import getBooleanOption from './commons/config/getBooleanOption';
 import getNumberOption from './commons/config/getNumberOption';
@@ -13,21 +11,47 @@ const DEFAULT_EXPRESS_PORT = 8081;
 const DEFAULT_TIMEOUT_MS = 55000; // 55 seconds.
 
 const storageDir = `${process.cwd()}/storage`;
-const googleKeyFileName = `${process.cwd()}/google.keyfile.json`;
 const expressPort = getNumberOption(
   defaultTo(process.env.EXPRESS_PORT, process.env.PORT),
   DEFAULT_EXPRESS_PORT,
 );
 
 const accessLogsDir = `${storageDir}/accessLogs`;
-const newRelicLogsDir = `${storageDir}/newrelic-agent.log`;
-const newRelicLicenseKey = getStringOption(process.env.NEW_RELIC_LICENSE_KEY, '');
 const defaultMongoUrl = 'mongodb://localhost:27017/learninglocker_v2';
 const mongoUrl = getStringOption(process.env.MONGO_URL, defaultMongoUrl);
 
-const globalAwsRegion = process.env.GLOBAL_AWS_REGION;
-const globalAwsIamAccessKeyId = process.env.GLOBAL_AWS_IAM_ACCESS_KEY_ID;
-const globalAwsIamAccessKeySecret = process.env.GLOBAL_AWS_IAM_SECRET_ACCESS_KEY;
+const authRepoName = getStringOption(process.env.AUTH_REPO, 'mongo');
+const eventsRepoName = getStringOption(process.env.EVENTS_REPO, 'redis');
+const modelsRepoName = getStringOption(process.env.MODELS_REPO, 'mongo');
+const storageRepoName = getStringOption(process.env.STORAGE_REPO, 'local');
+
+// Décision D2 : seuls le stockage local et la file d'événements Redis sont conservés.
+// Une configuration qui demande une intégration retirée fait échouer le démarrage.
+const unsupportedOptionErrors = [
+  ...(['s3', 'google', 'azure'].includes(storageRepoName)
+    ? [
+        `STORAGE_REPO=${storageRepoName} n'est plus pris en charge : seul le stockage local (STORAGE_REPO=local) est disponible dans cette version.`,
+      ]
+    : []),
+  ...(eventsRepoName === 'sqs'
+    ? [
+        "EVENTS_REPO=sqs n'est plus pris en charge : seule la file d'événements Redis (EVENTS_REPO=redis) est disponible dans cette version.",
+      ]
+    : []),
+  ...(getStringOption(process.env.NEW_RELIC_LICENSE_KEY, '') !== ''
+    ? [
+        "NEW_RELIC_LICENSE_KEY est défini, mais le suivi New Relic n'est plus pris en charge dans cette version : retirez cette variable.",
+      ]
+    : []),
+  ...(getBooleanOption(process.env.WINSTON_CLOUDWATCH_ENABLED, false)
+    ? [
+        "WINSTON_CLOUDWATCH_ENABLED est activé, mais la journalisation CloudWatch n'est plus prise en charge dans cette version : seule la console (WINSTON_CONSOLE_LEVEL) est disponible.",
+      ]
+    : []),
+];
+if (unsupportedOptionErrors.length > 0) {
+  throw new Error(unsupportedOptionErrors.join('\n'));
+}
 
 export default {
   defaultTimeout: getNumberOption(process.env.DEFAULT_TIMEOUT_MS, DEFAULT_TIMEOUT_MS),
@@ -39,18 +63,6 @@ export default {
     morganDirectory: getStringOption(process.env.EXPRESS_MORGAN_DIRECTORY, accessLogsDir),
     port: expressPort,
     xAPIPrefix: getStringOption(process.env.XAPI_PREFIX, '/data'),
-  },
-  azureStorageRepo: {
-    account: getStringOption(process.env.FS_AZURE_ACCOUNT),
-    accountKey: getStringOption(process.env.FS_AZURE_ACCOUNT_KEY),
-    containerName: getStringOption(process.env.FS_AZURE_CONTAINER_NAME, 'll'),
-    subFolder: getStringOption(process.env.FS_AZURE_CONTAINER_SUBFOLDER, 'storage'),
-  },
-  googleStorageRepo: {
-    bucketName: getStringOption(process.env.FS_GOOGLE_CLOUD_BUCKET, 'xapi-server'),
-    keyFileName: getStringOption(process.env.FS_GOOGLE_CLOUD_KEY_FILENAME, googleKeyFileName),
-    projectId: getStringOption(process.env.FS_GOOGLE_CLOUD_PROJECT_ID, 'll'),
-    subFolder: getStringOption(process.env.FS_GOOGLE_CLOUD_BUCKET_SUBFOLDER, 'storage'),
   },
   lang: getStringOption(process.env.LANG, 'en'),
   localStorageRepo: {
@@ -64,34 +76,11 @@ export default {
     prefix: getStringOption(process.env.REDIS_PREFIX, 'LEARNINGLOCKER'),
     url: getStringOption(process.env.REDIS_URL, 'redis://127.0.0.1:6379/0'),
   },
-  aws: {
-    region: globalAwsRegion,
-    accessKeyId: globalAwsIamAccessKeyId,
-    secretAccessKey: globalAwsIamAccessKeySecret,
-  },
-  sqs: {
-    prefix: getStringOption(process.env.QUEUE_NAMESPACE, 'DEV'),
-  },
   repoFactory: {
-    authRepoName: getStringOption(process.env.AUTH_REPO, 'mongo'),
-    eventsRepoName: getStringOption(process.env.EVENTS_REPO, 'redis'),
-    modelsRepoName: getStringOption(process.env.MODELS_REPO, 'mongo'),
-    storageRepoName: getStringOption(process.env.STORAGE_REPO, 'local'),
-  },
-  s3StorageRepo: {
-    awsConfig: {
-      apiVersion: '2006-03-01',
-      region: getStringOption(process.env.FS_S3_REGION, globalAwsRegion),
-      tls: true,
-      credentials: {
-        accessKeyId: getStringOption(process.env.FS_S3_ACCESS_KEY_ID, globalAwsIamAccessKeyId),
-        secretAccessKey: getStringOption(
-          process.env.FS_S3_SECRET_ACCESS_KEY,
-          globalAwsIamAccessKeySecret,
-        ),
-      },
-    } as S3ClientConfig,
-    bucketName: getStringOption(process.env.FS_S3_BUCKET, 'xapi-service'),
+    authRepoName,
+    eventsRepoName,
+    modelsRepoName,
+    storageRepoName,
   },
   statementsService: {
     awaitUpdates: getBooleanOption(
@@ -118,32 +107,7 @@ export default {
     state: getStringOption(process.env.SUB_FOLDER_STATE, '/state'),
     statements: getStringOption(process.env.SUB_FOLDER_STATEMENTS, '/statements'),
   },
-  tracker: {
-    newRelic: {
-      enabled: newRelicLicenseKey !== '',
-      log: getStringOption(process.env.NEW_RELIC_LOG, newRelicLogsDir),
-      logLevel: getStringOption(process.env.NEW_RELIC_LOG_LEVEL, 'info'),
-      noConfigFile: getStringOption(process.env.NEW_RELIC_NO_CONFIG_FILE, 'true'),
-    },
-  },
   winston: {
-    cloudWatch: {
-      awsConfig: {
-        accessKeyId: getStringOption(
-          process.env.WINSTON_CLOUDWATCH_ACCESS_KEY_ID,
-          globalAwsIamAccessKeyId,
-        ),
-        region: getStringOption(process.env.WINSTON_CLOUDWATCH_REGION, globalAwsRegion),
-        secretAccessKey: getStringOption(
-          process.env.WINSTON_CLOUDWATCH_SECRET_ACCESS_KEY,
-          globalAwsIamAccessKeySecret,
-        ),
-      },
-      enabled: getBooleanOption(process.env.WINSTON_CLOUDWATCH_ENABLED, false),
-      level: getStringOption(process.env.WINSTON_CLOUDWATCH_LEVEL, 'info'),
-      logGroupName: getStringOption(process.env.WINSTON_CLOUDWATCH_LOG_GROUP_NAME, 'xapi-service'),
-      logStreamName: getStringOption(process.env.WINSTON_CLOUDWATCH_LOG_STREAM_NAME, os.hostname()),
-    },
     console: {
       level: getStringOption(process.env.WINSTON_CONSOLE_LEVEL, 'info'),
     },

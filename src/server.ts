@@ -9,7 +9,6 @@ import config from './config';
 import logger from './logger';
 import connectToMongoDb from './utils/connectToMongoDb';
 import connectToRedis from './utils/connectToRedis';
-import connectToSQS from './utils/connectToSQS';
 
 const expressApp = express();
 
@@ -20,8 +19,6 @@ expressApp.use(
       express: config.express,
     },
     repo: {
-      azure: config.azureStorageRepo,
-      google: config.googleStorageRepo,
       local: config.localStorageRepo,
       mongo: {
         db: connectToMongoDb,
@@ -32,13 +29,7 @@ expressApp.use(
         prefix: config.redis.prefix,
         isQueuePriorityEnabled: config.isQueuePriorityEnabled,
       },
-      sqs: {
-        client: connectToSQS(),
-        prefix: config.sqs.prefix,
-        isQueuePriorityEnabled: config.isQueuePriorityEnabled,
-      },
       repoFactory: config.repoFactory,
-      s3: config.s3StorageRepo,
       storageSubFolders: config.storageSubFolders,
     },
     service: {
