@@ -1,4 +1,4 @@
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../../commons/tests/utils/assertError';
 import IfMatch from '../../../errors/IfMatch';
 import IfNoneMatch from '../../../errors/IfNoneMatch';
 import MaxEtags from '../../../errors/MaxEtags';

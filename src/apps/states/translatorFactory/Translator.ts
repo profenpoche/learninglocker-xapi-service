@@ -1,5 +1,5 @@
 import TypeWarning from '@learninglocker/xapi-validation/dist/warnings/TypeWarning';
-import CommonTranslator from 'jscommons/dist/translatorFactory/Translator';
+import CommonTranslator from '../../../commons/translatorFactory/Translator';
 import ExpiredClientError from '../errors/ExpiredClientError';
 import InvalidMethod from '../errors/InvalidMethod';
 import JsonSyntaxError from '../errors/JsonSyntaxError';

@@ -1,3 +1,3 @@
-import CommonConfig from 'jscommons/dist/s3Repo/Config';
+import CommonConfig from '../../../commons/s3Repo/Config';
 
 export default CommonConfig;

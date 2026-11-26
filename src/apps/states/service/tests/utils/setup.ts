@@ -1,4 +1,4 @@
-import setupService from 'jscommons/dist/tests/utils/setupService';
+import setupService from '../../../../../commons/tests/utils/setupService';
 import Service from '../../../serviceFactory/Service';
 import service from '../../../utils/testService';
 

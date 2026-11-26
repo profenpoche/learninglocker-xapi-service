@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import CommonHandler from 'jscommons/dist/expressPresenter/utils/Handler';
+import CommonHandler from '../../../../commons/expressPresenter/utils/Handler';
 import { v4 as uuid } from 'uuid';
 import Config from '../Config';
 import handleError from '../utils/handleError';

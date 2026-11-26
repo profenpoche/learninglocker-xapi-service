@@ -1,4 +1,4 @@
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../../commons/tests/utils/assertError';
 import NonJsonObject from '../../../errors/NonJsonObject';
 import createJsonProfile from '../../../utils/createJsonProfile';
 import {

@@ -1,4 +1,4 @@
-import NoModel from 'jscommons/dist/errors/NoModel';
+import NoModel from '../../../../../commons/errors/NoModel';
 import {
   TEST_CLIENT,
   TEST_CLIENT_OUTSIDE_ORG,

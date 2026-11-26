@@ -1,4 +1,4 @@
-import Member from 'jscommons/dist/utils/Member';
+import Member from '../../../../../commons/utils/Member';
 import ClientModel from '../../../models/ClientModel';
 import Extensions from '../../../models/Extensions';
 import FullActivityContext from '../../../models/FullActivityContext';

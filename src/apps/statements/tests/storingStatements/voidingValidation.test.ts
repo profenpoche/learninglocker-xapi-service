@@ -1,4 +1,4 @@
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../commons/tests/utils/assertError';
 import VoidingError from '../../errors/VoidingError';
 import createVoidingStatement from '../utils/createVoidingStatement';
 import setup from '../utils/setup';

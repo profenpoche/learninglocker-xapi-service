@@ -1,5 +1,5 @@
 import assert from 'assert';
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../commons/tests/utils/assertError';
 import { isArray } from 'lodash';
 import Conflict from '../../errors/Conflict';
 import DuplicateId from '../../errors/DuplicateId';

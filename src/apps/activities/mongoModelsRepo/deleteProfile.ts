@@ -1,4 +1,4 @@
-import NoModel from 'jscommons/dist/errors/NoModel';
+import NoModel from '../../../commons/errors/NoModel';
 import { ObjectId } from 'mongodb';
 import IfMatch from '../errors/IfMatch';
 import DeleteProfileOptions from '../repoFactory/options/DeleteProfileOptions';

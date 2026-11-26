@@ -1,4 +1,4 @@
-import Member from 'jscommons/dist/utils/Member';
+import Member from '../../../../../commons/utils/Member';
 
 export interface Opts {
   readonly lrs_id: string;

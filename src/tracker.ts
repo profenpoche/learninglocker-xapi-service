@@ -1,6 +1,6 @@
-import fakeTracker from 'jscommons/dist/tracker/fake';
-import newRelicTracker from 'jscommons/dist/tracker/newrelic';
-import Tracker from 'jscommons/dist/tracker/Tracker';
+import fakeTracker from './commons/tracker/fake';
+import newRelicTracker from './commons/tracker/newrelic';
+import Tracker from './commons/tracker/Tracker';
 import config from './config';
 
 /* istanbul ignore next */

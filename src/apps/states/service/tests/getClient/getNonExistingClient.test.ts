@@ -1,5 +1,5 @@
-import Unauthorised from 'jscommons/dist/errors/Unauthorised';
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import Unauthorised from '../../../../../commons/errors/Unauthorised';
+import assertError from '../../../../../commons/tests/utils/assertError';
 import { TEST_MISSING_TOKEN } from '../../../utils/testValues';
 import setup from '../utils/setup';
 

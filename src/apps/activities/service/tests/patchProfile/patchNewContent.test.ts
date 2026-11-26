@@ -1,4 +1,4 @@
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../../commons/tests/utils/assertError';
 import { Warnings } from 'rulr';
 import NonJsonObject from '../../../errors/NonJsonObject';
 import assertProfile from '../../../utils/assertProfile';

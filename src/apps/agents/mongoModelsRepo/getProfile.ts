@@ -1,4 +1,4 @@
-import NoModel from 'jscommons/dist/errors/NoModel';
+import NoModel from '../../../commons/errors/NoModel';
 import { defaultTo } from 'lodash';
 import GetProfileOptions from '../repoFactory/options/GetProfileOptions';
 import GetProfileResult from '../repoFactory/results/GetProfileResult';

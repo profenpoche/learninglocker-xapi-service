@@ -1,4 +1,4 @@
-import NoModel from 'jscommons/dist/errors/NoModel';
+import NoModel from '../../../../../commons/errors/NoModel';
 import { difference, get, has, includes, intersection, keys, pull, size, union } from 'lodash';
 import logger from '../../../../../logger';
 import MissingLoadedId from '../../../errors/MissingLoadedId';

@@ -1,5 +1,5 @@
 import * as assert from 'assert';
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../../commons/tests/utils/assertError';
 import { Warnings } from 'rulr';
 import getTestProfiles from '../../../utils/getTestProfiles';
 import { TEST_INVALID_ACTIVITY_ID, TEST_INVALID_TIMESTAMP } from '../../../utils/testValues';

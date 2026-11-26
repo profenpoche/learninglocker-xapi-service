@@ -1,4 +1,4 @@
-import NoModel from 'jscommons/dist/errors/NoModel';
+import NoModel from '../../../commons/errors/NoModel';
 import DeleteStateOptions from '../serviceFactory/options/DeleteStateOptions';
 import Config from './Config';
 import checkStateWriteScopes from './utils/checkStateWriteScopes';

@@ -1,4 +1,4 @@
-import commonService from 'jscommons/dist/service';
+import commonService from '../../../commons/service';
 import Service from '../serviceFactory/Service';
 import Config from './Config';
 import deleteProfile from './deleteProfile';

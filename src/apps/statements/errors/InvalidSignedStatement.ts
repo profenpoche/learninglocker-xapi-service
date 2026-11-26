@@ -1,4 +1,4 @@
-import BaseError from 'jscommons/dist/errors/BaseError';
+import BaseError from '../../../commons/errors/BaseError';
 import Statement from '../models/Statement';
 
 // eslint-disable-next-line functional/no-class

@@ -1,10 +1,10 @@
 import * as os from 'os';
 import { S3ClientConfig } from '@aws-sdk/client-s3';
 import { config } from 'dotenv';
-import getBooleanOption from 'jscommons/dist/config/getBooleanOption';
-import getNumberOption from 'jscommons/dist/config/getNumberOption';
-import getStringOption from 'jscommons/dist/config/getStringOption';
-import getDbFromUrl from 'jscommons/dist/mongoRepo/utils/getDbFromUrl';
+import getBooleanOption from './commons/config/getBooleanOption';
+import getNumberOption from './commons/config/getNumberOption';
+import getStringOption from './commons/config/getStringOption';
+import getDbFromUrl from './commons/mongoRepo/utils/getDbFromUrl';
 import { defaultTo } from 'lodash';
 
 config();

@@ -1,6 +1,6 @@
 import * as assert from 'assert';
-import NoModel from 'jscommons/dist/errors/NoModel';
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import NoModel from '../../../commons/errors/NoModel';
+import assertError from '../../../commons/tests/utils/assertError';
 import GetProfilesOptions from '../serviceFactory/options/GetProfilesOptions';
 import getTestProfile from './getTestProfile';
 import getTestProfiles from './getTestProfiles';

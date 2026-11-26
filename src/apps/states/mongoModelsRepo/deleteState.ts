@@ -1,4 +1,4 @@
-import NoModel from 'jscommons/dist/errors/NoModel';
+import NoModel from '../../../commons/errors/NoModel';
 import DeleteStateOptions from '../repoFactory/options/DeleteStateOptions';
 import DeleteStateResult from '../repoFactory/results/DeleteStateResult';
 import Config from './Config';

@@ -3,7 +3,7 @@ sourceMapSupport.install();
 
 import tracker from './tracker'; // eslint-disable-line import/order
 import express from 'express';
-import handleListen from 'jscommons/dist/expressPresenter/utils/handleListen';
+import handleListen from './commons/expressPresenter/utils/handleListen';
 import app from './apps/app';
 import config from './config';
 import logger from './logger';

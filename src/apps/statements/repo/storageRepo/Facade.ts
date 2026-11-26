@@ -1,4 +1,4 @@
-import CommonRepo from 'jscommons/dist/repoFactory/Repo';
+import CommonRepo from '../../../../commons/repoFactory/Repo';
 import CreateAttachmentsSignature from './createAttachments/Signature';
 import GetAttachmentSignature from './getAttachment/Signature';
 

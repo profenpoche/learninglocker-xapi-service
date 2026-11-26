@@ -1,5 +1,5 @@
 import assert from 'assert';
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../commons/tests/utils/assertError';
 import streamToString from 'stream-to-string';
 import ExtraAttachments from '../../errors/ExtraAttachments';
 import MissingAttachments from '../../errors/MissingAttachments';

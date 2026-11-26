@@ -1,5 +1,5 @@
-import NoModel from 'jscommons/dist/errors/NoModel';
-import Unauthorised from 'jscommons/dist/errors/Unauthorised';
+import NoModel from '../../../commons/errors/NoModel';
+import Unauthorised from '../../../commons/errors/Unauthorised';
 import { isObject } from 'lodash';
 import GetClientOptions from '../serviceFactory/options/GetClientOptions';
 import GetClientResult from '../serviceFactory/results/GetClientResult';

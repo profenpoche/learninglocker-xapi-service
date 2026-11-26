@@ -1,5 +1,5 @@
 import { PassThrough } from 'stream';
-import checkScopes from 'jscommons/dist/service/utils/checkScopes';
+import checkScopes from '../../../../commons/service/utils/checkScopes';
 import { StatementProcessingPriority } from '../../enums/statementProcessingPriority.enum';
 import AttachmentModel from '../../models/AttachmentModel';
 import StoreStatementsOptions from '../../serviceFactory/options/StoreStatementsOptions';

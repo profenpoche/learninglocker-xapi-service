@@ -1,4 +1,4 @@
-import checkScopes from 'jscommons/dist/service/utils/checkScopes';
+import checkScopes from '../../../commons/service/utils/checkScopes';
 import StatementsResult from '../models/StatementsResult';
 import GetStatementOptions from '../serviceFactory/options/GetStatementOptions';
 import { STATEMENT_READ_SCOPES } from '../utils/scopes';

@@ -1,4 +1,4 @@
-import CommonService from 'jscommons/dist/serviceFactory/Service';
+import CommonService from '../../../commons/serviceFactory/Service';
 import DeleteStateOptions from './options/DeleteStateOptions';
 import DeleteStatesOptions from './options/DeleteStatesOptions';
 import GetClientOptions from './options/GetClientOptions';

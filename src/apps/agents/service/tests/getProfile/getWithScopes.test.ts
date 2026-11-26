@@ -1,6 +1,6 @@
-import Forbidden from 'jscommons/dist/errors/Forbidden';
-import NoModel from 'jscommons/dist/errors/NoModel';
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import Forbidden from '../../../../../commons/errors/Forbidden';
+import NoModel from '../../../../../commons/errors/NoModel';
+import assertError from '../../../../../commons/tests/utils/assertError';
 import getTestProfile from '../../../utils/getTestProfile';
 import { TEST_INVALID_SCOPE_CLIENT, TEST_VALID_SCOPE_CLIENT } from '../../../utils/testValues';
 import setup from '../utils/setup';

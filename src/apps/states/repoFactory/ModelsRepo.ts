@@ -1,4 +1,4 @@
-import CommonRepo from 'jscommons/dist/repoFactory/Repo';
+import CommonRepo from '../../../commons/repoFactory/Repo';
 import DeleteStateOptions from './options/DeleteStateOptions';
 import DeleteStatesOptions from './options/DeleteStatesOptions';
 import GetStateOptions from './options/GetStateOptions';

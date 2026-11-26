@@ -1,4 +1,4 @@
-import Tracker from 'jscommons/dist/tracker/Tracker';
+import Tracker from '../../../commons/tracker/Tracker';
 import { LoggerInstance } from 'winston';
 import Repo from '../repo/Repo';
 

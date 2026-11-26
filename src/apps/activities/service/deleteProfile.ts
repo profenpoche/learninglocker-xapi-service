@@ -1,4 +1,4 @@
-import NoModel from 'jscommons/dist/errors/NoModel';
+import NoModel from '../../../commons/errors/NoModel';
 import DeleteProfileOptions from '../serviceFactory/options/DeleteProfileOptions';
 import { jsonContentType } from '../utils/constants';
 import Config from './Config';

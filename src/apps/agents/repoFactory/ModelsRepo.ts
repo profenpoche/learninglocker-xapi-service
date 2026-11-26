@@ -1,4 +1,4 @@
-import CommonRepo from 'jscommons/dist/repoFactory/Repo';
+import CommonRepo from '../../../commons/repoFactory/Repo';
 import DeleteProfileOptions from './options/DeleteProfileOptions';
 import GetProfileOptions from './options/GetProfileOptions';
 import GetProfilesOptions from './options/GetProfilesOptions';

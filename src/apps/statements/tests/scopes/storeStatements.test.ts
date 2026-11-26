@@ -1,5 +1,5 @@
-import Forbidden from 'jscommons/dist/errors/Forbidden';
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import Forbidden from '../../../../commons/errors/Forbidden';
+import assertError from '../../../../commons/tests/utils/assertError';
 import { difference } from 'lodash';
 import { StatementProcessingPriority } from '../../enums/statementProcessingPriority.enum';
 import * as scopes from '../../utils/scopes';

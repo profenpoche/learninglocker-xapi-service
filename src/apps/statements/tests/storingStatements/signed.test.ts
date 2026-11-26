@@ -1,4 +1,4 @@
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../commons/tests/utils/assertError';
 import InvalidJws from '../../errors/InvalidJws';
 import InvalidSignatureAlgorithm from '../../errors/InvalidSignatureAlgorithm';
 import InvalidSignedStatement from '../../errors/InvalidSignedStatement';

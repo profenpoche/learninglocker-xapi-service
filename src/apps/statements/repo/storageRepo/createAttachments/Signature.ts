@@ -1,4 +1,4 @@
-import Member from 'jscommons/dist/utils/Member';
+import Member from '../../../../../commons/utils/Member';
 import AttachmentModel from '../../../models/AttachmentModel';
 
 export interface Opts {

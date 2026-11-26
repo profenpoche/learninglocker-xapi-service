@@ -1,5 +1,5 @@
-import CommonExpressConfig from 'jscommons/dist/expressPresenter/Config';
-import Tracker from 'jscommons/dist/tracker/Tracker';
+import CommonExpressConfig from '../../../commons/expressPresenter/Config';
+import Tracker from '../../../commons/tracker/Tracker';
 import Service from '../serviceFactory/Service';
 import Translator from '../translatorFactory/Translator';
 

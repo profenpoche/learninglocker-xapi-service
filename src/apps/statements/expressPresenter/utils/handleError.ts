@@ -1,9 +1,9 @@
 import { Response } from 'express';
 import { StatusCodes } from 'http-status-codes';
-import commonErrorHandler from 'jscommons/dist/expressPresenter/utils/handleError';
-import { Options as CommonOptions } from 'jscommons/dist/expressPresenter/utils/handleError';
-import sendMessage from 'jscommons/dist/expressPresenter/utils/sendMessage';
-import sendObject from 'jscommons/dist/expressPresenter/utils/sendObject';
+import commonErrorHandler from '../../../../commons/expressPresenter/utils/handleError';
+import { Options as CommonOptions } from '../../../../commons/expressPresenter/utils/handleError';
+import sendMessage from '../../../../commons/expressPresenter/utils/sendMessage';
+import sendObject from '../../../../commons/expressPresenter/utils/sendObject';
 import ChangedStatementRef from '../../errors/ChangedStatementRef';
 import Conflict from '../../errors/Conflict';
 import DataBeforeFirstBoundary from '../../errors/DataBeforeFirstBoundary';

@@ -1,4 +1,4 @@
-import Member from 'jscommons/dist/utils/Member';
+import Member from '../../../../../commons/utils/Member';
 import FullActivityDatabase from '../../../models/FullActivityDatabase';
 
 export interface Opts {

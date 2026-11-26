@@ -1,5 +1,5 @@
 import TypeWarning from '@learninglocker/xapi-validation/dist/warnings/TypeWarning';
-import commonTranslateWarning from 'jscommons/dist/expressPresenter/utils/translateWarning';
+import commonTranslateWarning from '../../../../commons/expressPresenter/utils/translateWarning';
 import { Warning } from 'rulr';
 import Translator from '../../translatorFactory/Translator';
 

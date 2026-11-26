@@ -1,4 +1,4 @@
-import CommonRepo from 'jscommons/dist/repoFactory/Repo';
+import CommonRepo from '../../../../commons/repoFactory/Repo';
 import EmitNewStatementsSignature from './emitNewStatements/Signature';
 
 export default interface Facade extends CommonRepo {

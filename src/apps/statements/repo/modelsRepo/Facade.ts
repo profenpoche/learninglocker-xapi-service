@@ -1,4 +1,4 @@
-import CommonRepo from 'jscommons/dist/repoFactory/Repo';
+import CommonRepo from '../../../../commons/repoFactory/Repo';
 import CreateStatementsSignature from './createStatements/Signature';
 import GetDownRefIdSignature from './getDownRefId/Signature';
 import GetFullActivitySignature from './getFullActivity/Signature';

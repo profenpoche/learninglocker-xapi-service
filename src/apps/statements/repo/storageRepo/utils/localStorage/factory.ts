@@ -1,4 +1,4 @@
-import commonFsRepo from 'jscommons/dist/fsRepo';
+import commonFsRepo from '../../../../../../commons/fsRepo';
 import { defaultTo } from 'lodash';
 import createAttachments from '../../createAttachments/local';
 import Facade from '../../Facade';

@@ -1,6 +1,6 @@
-import Forbidden from 'jscommons/dist/errors/Forbidden';
-import NoModel from 'jscommons/dist/errors/NoModel';
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import Forbidden from '../../../../commons/errors/Forbidden';
+import NoModel from '../../../../commons/errors/NoModel';
+import assertError from '../../../../commons/tests/utils/assertError';
 import { difference } from 'lodash';
 import * as scopes from '../../utils/scopes';
 import allScopes from '../../utils/scopes';

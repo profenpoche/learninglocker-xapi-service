@@ -1,4 +1,4 @@
-import Member from 'jscommons/dist/utils/Member';
+import Member from '../../../../../commons/utils/Member';
 import UnstoredStatementModel from '../../../models/UnstoredStatementModel';
 
 export interface Opts {

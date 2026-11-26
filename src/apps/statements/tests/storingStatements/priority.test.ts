@@ -1,7 +1,7 @@
 import assert from 'assert';
 import IORedis from 'ioredis';
 import { isArray } from 'lodash';
-import setupService from 'jscommons/dist/tests/utils/setupService';
+import setupService from '../../../../commons/tests/utils/setupService';
 
 import config from '../../../../config';
 import { StatementProcessingPriority } from '../../enums/statementProcessingPriority.enum';

@@ -1,7 +1,7 @@
 import * as assert from 'assert';
 import btoa from 'btoa';
-import NoModel from 'jscommons/dist/errors/NoModel';
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import NoModel from '../../../../commons/errors/NoModel';
+import assertError from '../../../../commons/tests/utils/assertError';
 import { ObjectId } from 'mongodb';
 import connectToMongoDb from '../../../../utils/connectToMongoDb';
 import ExpiredClientError from '../../errors/ExpiredClientError';

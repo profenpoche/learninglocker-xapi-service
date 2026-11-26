@@ -1,5 +1,5 @@
 import * as assert from 'assert';
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../../commons/tests/utils/assertError';
 import { Warnings } from 'rulr';
 import Account from '../../../models/Account';
 import GetFullAgentResult from '../../../serviceFactory/results/GetFullAgentResult';

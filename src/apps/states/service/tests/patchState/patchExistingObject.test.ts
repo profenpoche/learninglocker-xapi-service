@@ -1,4 +1,4 @@
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../../commons/tests/utils/assertError';
 import NonJsonObject from '../../../errors/NonJsonObject';
 import assertImmutableState from '../../../utils/assertImmutableState';
 import assertState from '../../../utils/assertState';

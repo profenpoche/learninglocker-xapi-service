@@ -1,4 +1,4 @@
-import NoModel from 'jscommons/dist/errors/NoModel';
+import NoModel from '../../../commons/errors/NoModel';
 import ExpiredClientError from '../errors/ExpiredClientError';
 import UntrustedClientError from '../errors/UntrustedClientError';
 import GetClientOptions from '../repoFactory/options/GetClientOptions';

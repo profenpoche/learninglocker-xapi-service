@@ -1,4 +1,4 @@
-import CommonService from 'jscommons/dist/serviceFactory/Service';
+import CommonService from '../../../commons/serviceFactory/Service';
 import StatementsResult from '../models/StatementsResult';
 import GetClientOptions from './options/GetClientOptions';
 import GetFullActivityOptions from './options/GetFullActivityOptions';

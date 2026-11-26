@@ -1,5 +1,5 @@
 import { S3Client } from '@aws-sdk/client-s3';
-import commonS3Repo from 'jscommons/dist/s3Repo';
+import commonS3Repo from '../../../../../../commons/s3Repo';
 import { defaultTo } from 'lodash';
 import createAttachments from '../../createAttachments/s3';
 import Facade from '../../Facade';

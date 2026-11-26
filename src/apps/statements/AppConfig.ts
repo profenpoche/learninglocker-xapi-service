@@ -1,6 +1,6 @@
 import { S3ClientConfig } from '@aws-sdk/client-s3';
 import { Redis } from 'ioredis';
-import Tracker from 'jscommons/dist/tracker/Tracker';
+import Tracker from '../../commons/tracker/Tracker';
 import { Db } from 'mongodb';
 import { LoggerInstance } from 'winston';
 import { SQSClient } from '@aws-sdk/client-sqs';

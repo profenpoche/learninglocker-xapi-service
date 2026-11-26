@@ -1,7 +1,7 @@
 import { ContainerURL, ServiceURL, SharedKeyCredential, StorageURL } from '@azure/storage-blob';
 import { Storage } from '@google-cloud/storage';
 import { S3Client } from '@aws-sdk/client-s3';
-import connectToDb from 'jscommons/dist/mongoRepo/utils/connectToDb';
+import connectToDb from '../../../commons/mongoRepo/utils/connectToDb';
 import config from '../../../config';
 import logger from '../../../logger';
 import azureStorageRepo from '../azureStorageRepo';

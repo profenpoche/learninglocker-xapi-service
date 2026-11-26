@@ -1,9 +1,9 @@
 import { Response } from 'express';
 import { StatusCodes } from 'http-status-codes';
-import { Options as CommonOptions } from 'jscommons/dist/expressPresenter/utils/handleError';
-import commonErrorHandler from 'jscommons/dist/expressPresenter/utils/handleError';
-import sendMessage from 'jscommons/dist/expressPresenter/utils/sendMessage';
-import sendObject from 'jscommons/dist/expressPresenter/utils/sendObject';
+import { Options as CommonOptions } from '../../../../commons/expressPresenter/utils/handleError';
+import commonErrorHandler from '../../../../commons/expressPresenter/utils/handleError';
+import sendMessage from '../../../../commons/expressPresenter/utils/sendMessage';
+import sendObject from '../../../../commons/expressPresenter/utils/sendObject';
 import { Warnings } from 'rulr';
 import ExpiredClientError from '../../errors/ExpiredClientError';
 import InvalidMethod from '../../errors/InvalidMethod';

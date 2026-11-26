@@ -1,4 +1,4 @@
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../../commons/tests/utils/assertError';
 import streamToString from 'stream-to-string';
 import IfMatch from '../../../errors/IfMatch';
 import createTextProfile from '../../../utils/createTextProfile';

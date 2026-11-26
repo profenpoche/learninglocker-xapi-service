@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import mixinCors from 'jscommons/dist/expressPresenter/mixins/cors';
-import mixinHelmet from 'jscommons/dist/expressPresenter/mixins/helmet';
+import mixinCors from '../../../commons/expressPresenter/mixins/cors';
+import mixinHelmet from '../../../commons/expressPresenter/mixins/helmet';
 import Config from './Config';
 import getAbout from './getAbout';
 import getFullActivity from './getFullActivity';

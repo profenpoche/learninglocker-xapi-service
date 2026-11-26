@@ -1,4 +1,4 @@
-import connectToDb from 'jscommons/dist/mongoRepo/utils/connectToDb';
+import connectToDb from '../../../../commons/mongoRepo/utils/connectToDb';
 import { once } from 'lodash';
 import config from '../../../../config';
 import logger from '../../../../logger';

@@ -1,5 +1,5 @@
 /* eslint-disable functional/no-class */
-import BaseError from 'jscommons/dist/errors/BaseError';
+import BaseError from '../../../commons/errors/BaseError';
 
 export default class extends BaseError {
   constructor() {

@@ -1,5 +1,5 @@
-import commonTranslator from 'jscommons/dist/translatorFactory/en';
-import stringPath from 'jscommons/dist/translatorFactory/utils/stringPath';
+import commonTranslator from '../../../commons/translatorFactory/en';
+import stringPath from '../../../commons/translatorFactory/utils/stringPath';
 import Translator from './Translator';
 
 const translator: Translator = {

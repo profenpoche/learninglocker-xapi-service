@@ -1,5 +1,5 @@
 import { S3ClientConfig } from '@aws-sdk/client-s3';
-import Tracker from 'jscommons/dist/tracker/Tracker';
+import Tracker from '../../commons/tracker/Tracker';
 import { Db } from 'mongodb';
 import { LoggerInstance } from 'winston';
 

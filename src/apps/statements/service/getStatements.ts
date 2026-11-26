@@ -1,5 +1,5 @@
-import getNumberOption from 'jscommons/dist/config/getNumberOption';
-import checkScopes from 'jscommons/dist/service/utils/checkScopes';
+import getNumberOption from '../../../commons/config/getNumberOption';
+import checkScopes from '../../../commons/service/utils/checkScopes';
 import StatementsResult from '../models/StatementsResult';
 import GetStatementsOptions from '../serviceFactory/options/GetStatementsOptions';
 import { STATEMENT_READ_SCOPES } from '../utils/scopes';

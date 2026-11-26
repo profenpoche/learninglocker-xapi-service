@@ -1,4 +1,4 @@
-import assertError from 'jscommons/dist/tests/utils/assertError';
+import assertError from '../../../../../commons/tests/utils/assertError';
 import { Warnings } from 'rulr';
 import assertProfile from '../../../utils/assertProfile';
 import { TEST_CONTENT, TEST_INVALID_ACTIVITY_ID } from '../../../utils/testValues';

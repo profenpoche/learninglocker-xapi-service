@@ -1,4 +1,4 @@
-import Member from 'jscommons/dist/utils/Member';
+import Member from '../../../../../commons/utils/Member';
 import ClientModel from '../../../models/ClientModel';
 import FilterAgent from '../../../models/FilterAgent';
 import StoredStatementModel from '../../../models/StoredStatementModel';

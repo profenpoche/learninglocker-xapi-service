@@ -1,4 +1,4 @@
-import NoModel from 'jscommons/dist/errors/NoModel';
+import NoModel from '../../../../../commons/errors/NoModel';
 import StoredStatementModel from '../../../models/StoredStatementModel';
 import { STATEMENTS_COLLECTION_NAME } from '../utils/mongoModels/constants';
 import FacadeConfig from '../utils/mongoModels/FacadeConfig';

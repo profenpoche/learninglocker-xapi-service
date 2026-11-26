@@ -1,4 +1,4 @@
-import NoModel from 'jscommons/dist/errors/NoModel';
+import NoModel from '../../../commons/errors/NoModel';
 import { defaultTo } from 'lodash';
 import GetStateOptions from '../repoFactory/options/GetStateOptions';
 import GetStateResult from '../repoFactory/results/GetStateResult';
