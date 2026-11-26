@@ -1,9 +1,9 @@
 import Tracker from '../../commons/tracker/Tracker';
 import { Db } from 'mongodb';
-import { LoggerInstance } from 'winston';
+import { Logger } from '../../commons/winston';
 
 export default interface AppConfig {
-  readonly logger: LoggerInstance;
+  readonly logger: Logger;
   readonly tracker: Promise<Tracker>;
   readonly presenter: {
     readonly express: {

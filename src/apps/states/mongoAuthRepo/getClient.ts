@@ -1,4 +1,3 @@
-import atob from 'atob';
 import NoModel from '../../../commons/errors/NoModel';
 import { Db } from 'mongodb';
 import ExpiredClientError from '../errors/ExpiredClientError';
@@ -22,7 +21,8 @@ const findClientByAccessToken = async (db: Db, accessToken: string) => {
 };
 
 const findClientByBasicAuth = async (db: Db, encodedBasicAuthToken: string) => {
-  const decodedAuthToken = atob(encodedBasicAuthToken);
+  // Même décodage que l'ancien paquet atob : base64 vers chaîne latin1 (« binary »).
+  const decodedAuthToken = Buffer.from(encodedBasicAuthToken, 'base64').toString('binary');
   const splitAuthToken = decodedAuthToken.split(':');
   const [key, secret] = splitAuthToken;
   const clientDoc = await db.collection('client').findOne({

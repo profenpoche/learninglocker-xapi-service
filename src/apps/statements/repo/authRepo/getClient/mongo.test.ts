@@ -1,5 +1,4 @@
 import assert from 'assert';
-import btoa from 'btoa';
 import NoModel from '../../../../../commons/errors/NoModel';
 import assertError from '../../../../../commons/tests/utils/assertError';
 import { ObjectId } from 'mongodb';
@@ -14,7 +13,7 @@ const TEST_CLIENT_MODEL = createClientModel({
 });
 const TEST_BASIC_KEY = '123';
 const TEST_BASIC_SECRET = 'abc';
-const TEST_BASIC_TOKEN = `Basic ${btoa(`${TEST_BASIC_KEY}:${TEST_BASIC_SECRET}`)}`;
+const TEST_BASIC_TOKEN = `Basic ${Buffer.from(`${TEST_BASIC_KEY}:${TEST_BASIC_SECRET}`, 'binary').toString('base64')}`;
 const TEST_ACCESS_TOKEN = '11112222-3333-4444-5555-666677778888';
 const TEST_CLIENT = {
   ...TEST_CLIENT_MODEL,

@@ -1,6 +1,8 @@
 import { Request, Response } from 'express';
 import { defaultTo, get } from 'lodash';
-import { parse as parseQueryString } from 'query-string';
+import queryString from 'query-string';
+
+const parseQueryString = queryString.parse;
 import streamToString from 'stream-to-string';
 import { StatementProcessingPriority } from '../../enums/statementProcessingPriority.enum';
 import InvalidContentType from '../../errors/InvalidContentType';

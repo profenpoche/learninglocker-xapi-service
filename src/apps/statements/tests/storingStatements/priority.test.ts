@@ -1,5 +1,5 @@
 import assert from 'assert';
-import IORedis from 'ioredis';
+import { Redis } from 'ioredis';
 import { isArray } from 'lodash';
 import setupService from '../../../../commons/tests/utils/setupService';
 
@@ -26,7 +26,7 @@ const checkRedisPayloadArray = async ({
   items,
   isQueuePriorityEnabled = true,
 }: {
-  readonly redisClient: IORedis.Redis;
+  readonly redisClient: Redis;
   readonly priority: StatementProcessingPriority;
   readonly items: StatementPayload[];
   readonly isQueuePriorityEnabled?: boolean;

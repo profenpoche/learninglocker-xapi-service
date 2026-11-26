@@ -1,4 +1,4 @@
-import boolean from 'boolean';
+import boolean from '../utils/boolean';
 import { defaultTo } from 'lodash';
 
 export default (value: any, defaultValue = true): boolean => {

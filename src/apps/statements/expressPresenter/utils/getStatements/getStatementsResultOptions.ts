@@ -1,4 +1,4 @@
-import boolean from 'boolean';
+import boolean from '../../../../../commons/utils/boolean';
 import ClientModel from '../../../models/ClientModel';
 import StatementsResultOptions from '../../../serviceFactory/options/StatementsResultOptions';
 

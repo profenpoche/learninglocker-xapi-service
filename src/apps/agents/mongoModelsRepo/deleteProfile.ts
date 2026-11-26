@@ -22,7 +22,7 @@ export default (config: Config) => {
         ...profileFilter,
         ...etagFilter,
       },
-      {},
+      { includeResultMetadata: true },
     );
 
     // Determines if the identifier was deleted.

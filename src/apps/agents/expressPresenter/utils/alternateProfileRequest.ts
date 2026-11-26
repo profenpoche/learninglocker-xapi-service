@@ -1,6 +1,8 @@
 import { Request, Response } from 'express';
 import { get, mapKeys } from 'lodash';
-import { parse as parseQueryString } from 'query-string';
+import queryString from 'query-string';
+
+const parseQueryString = queryString.parse;
 import streamToString from 'stream-to-string';
 import { stringToStream } from '../../../../utils/stringToStream';
 import InvalidMethod from '../../errors/InvalidMethod';

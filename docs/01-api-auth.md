@@ -49,7 +49,7 @@ Le comportement de `jscommons@6.0.0`, `@learninglocker/xapi-validation@4.0.0` et
 | Config | `src/config.ts:10` | `dotenv.config()` lit `.env` dans le répertoire courant. |
 | Application | `src/server.ts:14-49` | Une seule application `express()`. Le routeur de `src/apps/app.ts` est monté à la racine. |
 | Mongo | `src/utils/connectToMongoDb.ts:6-12` | `once(connectToDb({dbName, logger, url}))` (jscommons). |
-| Redis | `src/utils/connectToRedis.ts:5-10` | `new Ioredis(REDIS_URL)`, paresseux. |
+| Redis | `src/utils/connectToRedis.ts:5-10` | `new Ioredis(REDIS_URL)`, paresseux. Branche `v2026` : ioredis 6 avec `protocol: 2` (RESP2, comme ioredis 4). |
 | SQS | `src/utils/connectToSQS.ts:5-20` | Paresseux, seulement si `EVENTS_REPO=sqs`. |
 | Écoute | `src/server.ts:51-58` | `expressApp.listen(port)` sans hôte, donc sur toutes les interfaces. Avertissement si le port vaut 80. Appelle ensuite `handleListen(logger)`. |
 
@@ -83,7 +83,7 @@ Chaque sous-routeur applique `mixinCors()` puis `mixinHelmet()`. Fichiers : `sta
 | Middleware | Configuration exacte (jscommons) | Effet |
 |---|---|---|
 | `cors` 2.8.5 | `{ credentials: true, exposedHeaders: ['ETag'], origin: true, preflightContinue: true }` | L'origine de la requête est renvoyée telle quelle, avec `Access-Control-Allow-Credentials: true`. Les méthodes par défaut sont `GET,HEAD,PUT,PATCH,POST,DELETE`. Les en-têtes demandés sont renvoyés tels quels. **Seul `ETag` est exposé** : un navigateur ne peut pas lire `X-Experience-API-Version` ni `X-Experience-API-Consistent-Through`. Avec `preflightContinue: true`, le preflight OPTIONS passe au routeur, qui répond lui-même 200 avec `Allow` (aucune route OPTIONS déclarée). |
-| `helmet` 3.23.3 | `helmet({ frameguard: false })` | Défauts de helmet 3 : `X-DNS-Prefetch-Control: off`, suppression de `X-Powered-By` (seulement dans ces routeurs), HSTS, `X-Download-Options: noopen`, `X-Content-Type-Options: nosniff`, `X-XSS-Protection`. Pas de CSP ni de CORP. |
+| `helmet` 3.23.3 | `helmet({ frameguard: false })` | Défauts de helmet 3 : `X-DNS-Prefetch-Control: off`, suppression de `X-Powered-By` (seulement dans ces routeurs), HSTS, `X-Download-Options: noopen`, `X-Content-Type-Options: nosniff`, `X-XSS-Protection`. Pas de CSP ni de CORP. Branche `v2026` (étape D) : helmet est retiré ; `commons/expressPresenter/mixins/securityHeaders.ts` pose à la main les mêmes en-têtes, dans le même ordre et avec les mêmes valeurs (`X-XSS-Protection: 0` pour IE < 9 compris). |
 
 Absents :
 - **body-parser** (`json`, `urlEncoding`) : les mixins existent dans jscommons, mais ce dépôt ne les monte pas.
@@ -139,7 +139,7 @@ Express génère aussi un **ETag faible automatique** sur `res.json` et peut ré
   - PUT `/statements` contrôle la version et les paramètres avant l'authentification (`putStatement.ts:22-27`).
 - **Réponses de succès.** Elles posent toutes `X-Experience-API-Version: 1.0.3` (constantes `statements/utils/constants.ts:2`, `activities/utils/constants.ts:1`, `states/utils/constants.ts:1`, etc.), **sauf `/about`**.
 - **HEAD.** Express sert HEAD avec le gestionnaire GET.
-- **Syntaxe alternative** (POST + `?method=X` + corps `application/x-www-form-urlencoded`). Le corps est lu en brut puis décodé par `query-string.parse`. Les clés du formulaire `Authorization`, `X-Experience-API-Version`, `Content-Type`, `If-Match`, `If-None-Match` et `content` remplacent les en-têtes réels. Pour les profils et State, elles sont mises en minuscules puis fusionnées avec `req.headers` (`activities/expressPresenter/utils/alternateProfileRequest.ts:26-32`). Les paramètres de ressource (`activityId`, `agent`, etc.) sont lus **dans le corps**, pas dans l'URL.
+- **Syntaxe alternative** (POST + `?method=X` + corps `application/x-www-form-urlencoded`). Le corps est lu en brut puis décodé par `query-string.parse` (version 10 en v2026 : une séquence `%` invalide devient `\uFFFD` au lieu d'être conservée). Les clés du formulaire `Authorization`, `X-Experience-API-Version`, `Content-Type`, `If-Match`, `If-None-Match` et `content` remplacent les en-têtes réels. Pour les profils et State, elles sont mises en minuscules puis fusionnées avec `req.headers` (`activities/expressPresenter/utils/alternateProfileRequest.ts:26-32`). Les paramètres de ressource (`activityId`, `agent`, etc.) sont lus **dans le corps**, pas dans l'URL.
 
 ### 2.2 Statements, `/about`, `/activities`
 
@@ -410,6 +410,7 @@ Classes d'erreur jamais levées (code mort) : `DataBeforeFirstBoundary`, `DataBe
 ### 4.4 Journalisation
 
 - **Pile** : `src/logger.ts:5-20` appelle `jscommons/dist/winston` (winston **2.4.5**, type `LoggerInstance`, `@types/winston@2.4.4`).
+  - Branche `v2026` (étape D) : winston 3 et type `Logger` de `src/commons/winston`, qui reproduit la sortie console de winston 2 (format de ligne, couleurs, méta, exceptions non capturées).
   - Transport console : coloré, `prettyPrint`, horodatage `YYYY-MM-DD HH:mm:ss:SSS` via moment, `handleExceptions`, niveau `error` envoyé vers stderr.
   - Transport CloudWatch optionnel : `winston-aws-cloudwatch@2`.
 - **Contenu** :

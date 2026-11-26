@@ -5,7 +5,8 @@ import getStringOption from './commons/config/getStringOption';
 import getDbFromUrl from './commons/mongoRepo/utils/getDbFromUrl';
 import { defaultTo } from 'lodash';
 
-config();
+// dotenv ≥ 17 écrit un message au chargement : quiet le supprime (sortie identique à dotenv 8).
+config({ quiet: true });
 
 const DEFAULT_EXPRESS_PORT = 8081;
 const DEFAULT_TIMEOUT_MS = 55000; // 55 seconds.

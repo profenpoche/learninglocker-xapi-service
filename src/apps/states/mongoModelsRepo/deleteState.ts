@@ -14,7 +14,7 @@ export default (config: Config) => {
     // Deletes the document if it matches the state and etag filters.
     // Docs: http://mongodb.github.io/node-mongodb-native/2.2/api/Collection.html#findOneAndDelete
     // Docs: http://bit.ly/findAndModifyWriteOpResult
-    const opResult = await collection.findOneAndDelete(stateFilter, {});
+    const opResult = await collection.findOneAndDelete(stateFilter, { includeResultMetadata: true });
 
     // Determines if the identifier was deleted.
     // Docs: https://docs.mongodb.com/manual/reference/command/getLastError/#getLastError.n

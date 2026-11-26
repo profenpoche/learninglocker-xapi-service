@@ -1,4 +1,4 @@
-import boolean from 'boolean';
+import boolean from '../../../../../commons/utils/boolean';
 import GetStatementsOptions from '../../../serviceFactory/options/GetStatementsOptions';
 import parseJson from './../../../utils/parseJson';
 

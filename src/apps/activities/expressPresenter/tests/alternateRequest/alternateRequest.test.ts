@@ -1,5 +1,7 @@
 import { StatusCodes } from 'http-status-codes';
-import { stringify as createQueryString } from 'query-string';
+import queryString from 'query-string';
+
+const createQueryString = queryString.stringify;
 import { route, xapiHeaderVersion } from '../../../utils/constants';
 import { ALTERNATE_CONTENT_TYPE, TEST_ACTIVITY_ID } from '../../../utils/testValues';
 import setup from '../utils/setup';

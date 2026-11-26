@@ -1,11 +1,11 @@
 import Tracker from '../../../commons/tracker/Tracker';
-import { LoggerInstance } from 'winston';
+import { Logger } from '../../../commons/winston';
 import Repo from '../repo/Repo';
 
 interface Config {
   readonly repo: Repo;
   readonly tracker: Promise<Tracker>;
-  readonly logger: LoggerInstance;
+  readonly logger: Logger;
   readonly enableConflictChecks: boolean;
   readonly enableAttachmentValidation: boolean;
   readonly enableVoidingChecks: boolean;

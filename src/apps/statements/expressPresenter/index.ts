@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import mixinCors from '../../../commons/expressPresenter/mixins/cors';
-import mixinHelmet from '../../../commons/expressPresenter/mixins/helmet';
+import mixinSecurityHeaders from '../../../commons/expressPresenter/mixins/securityHeaders';
 import Config from './Config';
 import getAbout from './getAbout';
 import getFullActivity from './getFullActivity';
@@ -17,17 +17,17 @@ export interface Result {
 export default (config: Config): Result => {
   const aboutRouter = Router();
   aboutRouter.use(mixinCors());
-  aboutRouter.use(mixinHelmet());
+  aboutRouter.use(mixinSecurityHeaders());
   aboutRouter.get('', getAbout(config));
 
   const fullActivitiesRouter = Router();
   fullActivitiesRouter.use(mixinCors());
-  fullActivitiesRouter.use(mixinHelmet());
+  fullActivitiesRouter.use(mixinSecurityHeaders());
   fullActivitiesRouter.get('', getFullActivity(config));
 
   const statementsRouter = Router();
   statementsRouter.use(mixinCors());
-  statementsRouter.use(mixinHelmet());
+  statementsRouter.use(mixinSecurityHeaders());
   statementsRouter.get('', getStatements(config));
   statementsRouter.put('', putStatement(config));
   statementsRouter.post('', postStatements(config));

@@ -1,7 +1,7 @@
 import { Redis } from 'ioredis';
 import Tracker from '../commons/tracker/Tracker';
 import { Db } from 'mongodb';
-import { LoggerInstance } from 'winston';
+import { Logger } from '../commons/winston';
 
 export default interface AppConfig {
   readonly repo: {
@@ -56,5 +56,5 @@ export default interface AppConfig {
     };
   };
   readonly tracker: Promise<Tracker>;
-  readonly logger: LoggerInstance;
+  readonly logger: Logger;
 }

@@ -1,8 +1,7 @@
-import commonWinston from './commons/winston';
-import { LoggerInstance } from 'winston';
+import commonWinston, { Logger } from './commons/winston';
 import config from './config';
 
-const logger: LoggerInstance = commonWinston({
+const logger: Logger = commonWinston({
   console: {
     level: config.winston.console.level,
   },

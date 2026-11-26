@@ -58,6 +58,7 @@ export default (config: Config) => {
         {
           returnDocument: ReturnDocument.AFTER, // Ensures the updated document is returned.
           upsert: false, // Does not create the profile when it doesn't exist.
+          includeResultMetadata: true, // Driver ≥ 6 : garde le résultat { value, lastErrorObject }.
         },
       );
 
@@ -82,6 +83,7 @@ export default (config: Config) => {
       {
         returnDocument: ReturnDocument.AFTER,
         upsert: true,
+        includeResultMetadata: true, // Driver ≥ 6 : garde le résultat { value, lastErrorObject }.
       },
     );
 

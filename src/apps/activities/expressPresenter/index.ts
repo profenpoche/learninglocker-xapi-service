@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import mixinCors from '../../../commons/expressPresenter/mixins/cors';
-import mixinHelmet from '../../../commons/expressPresenter/mixins/helmet';
+import mixinSecurityHeaders from '../../../commons/expressPresenter/mixins/securityHeaders';
 import Config from './Config';
 import deleteProfile from './deleteProfile';
 import getProfiles from './getProfiles';
@@ -11,7 +11,7 @@ export default (config: Config): Router => {
   const router = Router();
 
   router.use(mixinCors());
-  router.use(mixinHelmet());
+  router.use(mixinSecurityHeaders());
 
   router.delete('', deleteProfile(config));
   router.get('', getProfiles(config));
