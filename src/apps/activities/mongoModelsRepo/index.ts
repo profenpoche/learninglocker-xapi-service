@@ -1,3 +1,4 @@
+import { dropTestDatabase } from '../../../commons/mongoRepo/utils/testDatabase';
 import ModelsRepo from '../repoFactory/ModelsRepo';
 import Config from './Config';
 import deleteProfile from './deleteProfile';
@@ -10,7 +11,7 @@ import patchProfile from './patchProfile';
 export default (config: Config): ModelsRepo => {
   return {
     clearRepo: async () => {
-      await (await config.db()).dropDatabase();
+      await dropTestDatabase(await config.db());
     },
     deleteProfile: deleteProfile(config),
     getProfile: getProfile(config),

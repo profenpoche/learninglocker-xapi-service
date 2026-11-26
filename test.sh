@@ -5,6 +5,9 @@ log () {
 
 log "Running conformance tests."
 
+# conformanceServer vide la base : elle doit être une base de test (nom commençant par ll_test).
+export MONGO_URL="${MONGO_URL:-mongodb://localhost:27017/ll_test_conformance}"
+
 log "Starting the server on port $EXPRESS_PORT."
 SERVICE_AWAIT_UPDATES=true node dist/conformanceServer.js &
 

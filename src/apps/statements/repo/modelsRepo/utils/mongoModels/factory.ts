@@ -1,3 +1,4 @@
+import { dropTestDatabase } from '../../../../../../commons/mongoRepo/utils/testDatabase';
 import connectToMongoDb from '../../../utils/connectToMongoDb';
 import createStatements from '../../createStatements/mongo';
 import Facade from '../../Facade';
@@ -27,7 +28,7 @@ export default (factoryConfig?: FactoryConfig): Facade => {
       : { db: connectToMongoDb, maxTimeMs: defaultMaxTimeMs };
   return {
     clearRepo: async () => {
-      await (await facadeConfig.db()).dropDatabase();
+      await dropTestDatabase(await facadeConfig.db());
     },
     migrate: async () => Promise.resolve(),
     rollback: async () => Promise.resolve(),

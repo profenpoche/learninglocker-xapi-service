@@ -1,5 +1,6 @@
 import './server';
 import { ObjectId } from 'mongodb';
+import { dropTestDatabase } from './commons/mongoRepo/utils/testDatabase';
 import connectToMongoDb from './utils/connectToMongoDb';
 
 const testOrg = {
@@ -39,7 +40,7 @@ const testClient = {
 (async () => {
   const db = await connectToMongoDb();
   console.info('Dropping database for ADL conformance tests.');
-  await db.dropDatabase();
+  await dropTestDatabase(db);
   console.info('Seeding database for ADL conformance tests.');
   await db.collection('organisations').insertOne(testOrg);
   await db.collection('lrs').insertOne(testStore);

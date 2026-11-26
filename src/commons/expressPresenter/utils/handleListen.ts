@@ -1,6 +1,8 @@
 import { Logger } from '../../winston';
 
-export default (logger: Logger) => {
+// onSignal (facultatif) prend en charge SIGINT et SIGTERM (arrêt propre). Sans lui, le
+// comportement d'origine est conservé : journalisation puis process.exit() immédiat.
+export default (logger: Logger, onSignal?: (signal: string) => void) => {
   const handleExit = (event: string) => {
     return (error?: any) => {
       if (error !== undefined) {
@@ -10,6 +12,9 @@ export default (logger: Logger) => {
       process.exit();
     };
   };
+  const handleSignal = (signal: string) => {
+    return onSignal === undefined ? handleExit(signal) : () => onSignal(signal);
+  };
 
   if (process.send !== undefined) {
     logger.info('Process ready');
@@ -17,7 +22,7 @@ export default (logger: Logger) => {
   }
 
   process.on('exit', handleExit('exit'));
-  process.on('SIGINT', handleExit('SIGINT'));
-  process.on('SIGTERM', handleExit('SIGTERM'));
+  process.on('SIGINT', handleSignal('SIGINT'));
+  process.on('SIGTERM', handleSignal('SIGTERM'));
   process.on('uncaughtException', handleExit('uncaughtException'));
 };

@@ -6,6 +6,7 @@ import StoreStatementsOptions from '../../serviceFactory/options/StoreStatements
 import { STATEMENT_WRITE_SCOPES } from '../../utils/scopes';
 import Config from '../Config';
 import logger from '../../../../logger';
+import { trackPendingTask } from '../../../../commons/shutdown/pendingTasks';
 import checkAttachments from './checkAttachments';
 import checkVoiders from './checkVoiders';
 import createAttachments from './createAttachments';
@@ -71,29 +72,34 @@ export default (config: Config) => {
     );
 
     // Completes actions that do not need to be awaited.
-    const unawaitedUpdates: Promise<any> = Promise.all([
-      createAttachments(config, clonedAttachments, client.lrs_id),
-      voidStatements(config, unstoredModels, voidedObjectIds, client),
-      updateReferences(config, unstoredModels, client),
-      updateFullActivities({ config, models: unstoredModels, client }),
-      config.repo.incrementStoreCount({ client, count: unstoredModels.length }),
-    ]).catch((err) => {
-      /* istanbul ignore next */
-      config.logger.error('Error in unawaited updates', err);
-    });
+    // Ces promesses sont suivies pour que l'arrêt propre les attende (voir commons/shutdown).
+    const unawaitedUpdates: Promise<any> = trackPendingTask(
+      Promise.all([
+        createAttachments(config, clonedAttachments, client.lrs_id),
+        voidStatements(config, unstoredModels, voidedObjectIds, client),
+        updateReferences(config, unstoredModels, client),
+        updateFullActivities({ config, models: unstoredModels, client }),
+        config.repo.incrementStoreCount({ client, count: unstoredModels.length }),
+      ]).catch((err) => {
+        /* istanbul ignore next */
+        config.logger.error('Error in unawaited updates', err);
+      }),
+    );
 
     await awaitUpdates(config, unawaitedUpdates);
 
     if (unstoredStatementProperties.length !== 0) {
-      config.repo
-        .emitNewStatements({
-          statementProperties: unstoredStatementProperties,
-          priority,
-        })
-        .catch((err) => {
-          /* istanbul ignore next */
-          logger.error('emitNewStatements error', err);
-        });
+      trackPendingTask(
+        config.repo
+          .emitNewStatements({
+            statementProperties: unstoredStatementProperties,
+            priority,
+          })
+          .catch((err) => {
+            /* istanbul ignore next */
+            logger.error('emitNewStatements error', err);
+          }),
+      );
     }
 
     const tracker = await config.tracker;

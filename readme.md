@@ -30,7 +30,7 @@ Before you follow these instructions you may want to exit your `npm start` comma
 1. Start Mongo and Redis with `docker-compose up -d`. If you've followed the [Enterprise setup instructions](https://github.com/LearningLocker/enterprise/blob/master/README.md) already you won't need to do this.
 1. Lint the code with `npm run lint`.
 1. Build the code with `npm run build`.
-1. Test the code with `npm run test-local`.
+1. Test the code with `npm run test-local`, with `MONGO_URL` pointing to a database whose name starts with `ll_test` (for example `mongodb://localhost:27017/ll_test_xapi`): the tests drop the database and refuse any other name.
 1. Stop the Mongo and Redis with `docker-compose down`. Use `-v` at the end to delete data.
 
 ### Production: Installation

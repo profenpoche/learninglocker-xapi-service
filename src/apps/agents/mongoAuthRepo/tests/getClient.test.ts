@@ -1,3 +1,4 @@
+import { dropTestDatabase } from '../../../../commons/mongoRepo/utils/testDatabase';
 import * as assert from 'assert';
 import NoModel from '../../../../commons/errors/NoModel';
 import assertError from '../../../../commons/tests/utils/assertError';
@@ -53,7 +54,7 @@ describe('getClient from mongo client', () => {
 
   beforeEach(async () => {
     const db = await connection();
-    await db.dropDatabase();
+    await dropTestDatabase(db);
   });
 
   it('should return a client from the db', async () => {

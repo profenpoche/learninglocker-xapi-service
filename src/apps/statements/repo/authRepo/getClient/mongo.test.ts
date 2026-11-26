@@ -1,3 +1,4 @@
+import { dropTestDatabase } from '../../../../../commons/mongoRepo/utils/testDatabase';
 import assert from 'assert';
 import NoModel from '../../../../../commons/errors/NoModel';
 import assertError from '../../../../../commons/tests/utils/assertError';
@@ -55,7 +56,7 @@ describe(__filename, () => {
 
   beforeEach(async () => {
     const db = await connection();
-    await db.dropDatabase();
+    await dropTestDatabase(db);
   });
 
   it('should return a client from the db when basic auth token is valid', async () => {

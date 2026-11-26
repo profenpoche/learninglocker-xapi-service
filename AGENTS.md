@@ -33,6 +33,7 @@ récent, MongoDB 8) avec **compatibilité à 100 % des données et de la configu
 - Un comportement est validé quand les cas `xapi.*` de la référence golden (`tools/golden` du dépôt
   Learning Locker) ne montrent aucun écart, et que la suite de conformité ADL passe.
 - **Ne jamais lancer `npm test` ni `dist/conformanceServer.js` sur une base qui compte** : ils font
-  un `dropDatabase()` sur `MONGO_URL`.
+  un `dropDatabase()` sur `MONGO_URL`. Depuis l'étape E, ce `dropDatabase()` est refusé si le nom de
+  la base ne commence pas par `ll_test` (par exemple `ll_test_xapi`), et `AUTH_REPO=test` aussi.
 - Commits : [Conventional Commits](https://www.conventionalcommits.org) (configuration commitlint de `package.json`).
 - Documentation en français. Langage simple, phrases courtes.

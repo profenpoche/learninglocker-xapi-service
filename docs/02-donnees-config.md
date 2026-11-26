@@ -78,7 +78,7 @@ Le code de `jscommons` 6.0.0, `@learninglocker/xapi-statements` 7.8.0 et `@ht2-l
 
 Le `client` lu doit contenir `isTrusted` (refus si `=== false`), `authority` (**chaîne JSON** parsée, l.81), `scopes`, `lrs_id`, `organisation` et `title`.
 
-`src/conformanceServer.ts:40-46` fait un **`dropDatabase()`** puis insère `organisations`, `lrs` et `client`. `npm test` appelle aussi `clearRepo`, donc `dropDatabase`. Aucun des deux ne doit tourner sur un `.env` de production.
+`src/conformanceServer.ts:40-46` fait un **`dropDatabase()`** puis insère `organisations`, `lrs` et `client`. `npm test` appelle aussi `clearRepo`, donc `dropDatabase`. Aucun des deux ne doit tourner sur un `.env` de production. Branche `v2026` (étape E) : `dropDatabase()` passe par `dropTestDatabase` (`src/commons/mongoRepo/utils/testDatabase.ts`), qui refuse toute base dont le nom ne commence pas par `ll_test`.
 
 ### 1.4 Documents `statements` écrits (comparaison avec `learninglocker/docs/02-donnees.md` §2.1)
 
@@ -298,10 +298,11 @@ Sémantique des helpers (`jscommons/dist/config`) :
 | `GLOBAL_AWS_IAM_ACCESS_KEY_ID` | — | 29 | **Retirée (D2), n'est plus prise en charge** ; ignorée | retirée du `.env.example` |
 | `GLOBAL_AWS_IAM_SECRET_ACCESS_KEY` | — | 30 | **Retirée (D2), n'est plus prise en charge** ; ignorée | retirée du `.env.example` |
 | `DEFAULT_TIMEOUT_MS` | 55000 | 33 | `maxTimeMS` de `GET /statements` | non |
+| `SHUTDOWN_TIMEOUT_MS` | 30000 | — | **nouvelle (v2026, étape E)** : délai maximal de l'arrêt propre sur `SIGTERM`/`SIGINT` ; au-delà, sortie en code 1 | commentée |
 | `ENABLE_QUEUE_PRIORITY` | false (`=== 'true'`) | 34 | clés et files `_LOW` | commentée (l.97) |
 | `EXPRESS_ALLOW_FORM_BODY` | false | 36 | corps `content=` en formulaire | non |
 | `EXPRESS_ALLOW_UNDEFINED_METHOD` | false | 37 | requête alternative sans `method` | non |
-| `EXPRESS_BODY_PARSER_LIMIT` | `5mb` | 38 | **lue mais non utilisée** (aucun body-parser) | non |
+| `EXPRESS_BODY_PARSER_LIMIT` | `5mb` | 38 | **lue mais non utilisée** (aucun body-parser) ; vérifié en v2026 : aucune limite de taille sur aucune route | non |
 | `EXPRESS_MORGAN_DIRECTORY` | `<cwd>/storage/accessLogs` | 39 | **non utilisée** (morgan non monté) | commentée |
 | `XAPI_PREFIX` | `/data` | 41 | préfixe des routes `…/xAPI/*` (`apps/app.ts:93-98`) | non |
 | `FS_AZURE_ACCOUNT` | `''` | 44 | **Retirée (D2), n'est plus prise en charge** (Azure) ; ignorée. Le démarrage échoue si `STORAGE_REPO=azure` | retirée du `.env.example` |
@@ -318,7 +319,7 @@ Sémantique des helpers (`jscommons/dist/config`) :
 | `REDIS_PREFIX` | `LEARNINGLOCKER` | 64 | préfixe des clés d'événements | commentée (l.18) |
 | `REDIS_URL` | `redis://127.0.0.1:6379/0` | 65 | Redis (mot de passe et base dans l'URL) | commentée |
 | `QUEUE_NAMESPACE` | `DEV` | 73 | **Retirée (D2), n'est plus prise en charge** (ancien rôle : préfixe des files SQS) ; ignorée. Le démarrage échoue si `EVENTS_REPO=sqs` | retirée du `.env.example` |
-| `AUTH_REPO` | `mongo` | 76 | **`test` = authentification factice par jetons codés en dur** | non |
+| `AUTH_REPO` | `mongo` | 76 | **`test` = authentification factice par jetons codés en dur**. Branche `v2026` (étape E) : `test` n'est accepté qu'avec une base dont le nom commence par `ll_test`, sinon le démarrage échoue | non |
 | `EVENTS_REPO` | `redis` | 77 | `redis` seulement ; toute autre valeur donne Redis. **`sqs` est retiré (D2) : le démarrage échoue avec `EVENTS_REPO=sqs`** | commentée |
 | `MODELS_REPO` | `mongo` | 78 | seul `mongo` est implémenté | commentée (mentionne `memory`, non implémenté) |
 | `STORAGE_REPO` | `local` | 79 | `local` seulement ; toute autre valeur donne `local`. **`s3`, `google` et `azure` sont retirés (D2) : le démarrage échoue avec ces valeurs** | commentée |
